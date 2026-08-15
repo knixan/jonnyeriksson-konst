@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 
-import { markOrderPaid, updateOrderStatus } from "../actions";
+import { updateOrderStatus } from "../actions";
 
 export default async function AdminOrderDetailPage(
   props: PageProps<"/admin/bestallningar/[id]">,
@@ -69,23 +69,7 @@ export default async function AdminOrderDetailPage(
 
       <section className="rounded-md border border-border p-4 text-sm">
         <h2 className="mb-2 text-foreground">Betalning</h2>
-        <p className="text-primary">
-          Metod:{" "}
-          {order.paymentMethod === "SWISH" ? "Swish (manuell)" : "Stripe"}
-        </p>
-        {order.swishReference ? (
-          <p className="text-muted-foreground">
-            Referens: {order.swishReference}
-          </p>
-        ) : null}
-        {order.paymentMethod === "SWISH" &&
-        order.paymentStatus === "PENDING" ? (
-          <form action={markOrderPaid.bind(null, order.id)} className="mt-3">
-            <Button type="submit" variant="cta" size="sm">
-              Markera som betald
-            </Button>
-          </form>
-        ) : null}
+        <p className="text-primary">Metod: Stripe</p>
       </section>
 
       <section className="rounded-md border border-border p-4 text-sm">

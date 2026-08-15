@@ -14,7 +14,6 @@ const checkoutSchema = z.object({
   addressLine2: z.string().optional(),
   postalCode: z.string().min(1),
   city: z.string().min(1),
-  paymentMethod: z.enum(["STRIPE", "SWISH"]),
   items: z
     .array(
       z.object({
@@ -35,6 +34,54 @@ function generateOrderNumber() {
   return `JE-${datePart}-${randomPart}`;
 }
 
+async function calculateShipping(
+  items: { variantId: string; quantity: number }[],
+  variants: {
+    id: string;
+    priceOre: number;
+    shippingRate: { priceOre: number };
+  }[],
+) {
+  const subtotalOre = items.reduce((sum, item) => {
+    const variant = variants.find((v) => v.id === item.variantId);
+    return sum + (variant?.priceOre ?? 0) * item.quantity;
+  }, 0);
+
+  const shippingSettings = await prisma.shippingSettings.findUnique({
+    where: { id: 1 },
+  });
+  const freeThreshold = shippingSettings?.freeShippingThresholdOre;
+
+  // Allt skickas i samma paket, så frakten blir den dyraste fraktklassen
+  // bland varorna i varukorgen — inte summan av varje enskild vara.
+  const highestShippingRateOre = Math.max(
+    0,
+    ...items.map(
+      (item) =>
+        variants.find((v) => v.id === item.variantId)?.shippingRate
+          .priceOre ?? 0,
+    ),
+  );
+  const shippingOre =
+    freeThreshold && subtotalOre >= freeThreshold ? 0 : highestShippingRateOre;
+
+  return { subtotalOre, shippingOre };
+}
+
+export async function getShippingEstimate(
+  items: { variantId: string; quantity: number }[],
+): Promise<{ shippingOre: number }> {
+  if (items.length === 0) return { shippingOre: 0 };
+
+  const variants = await prisma.productVariant.findMany({
+    where: { id: { in: items.map((item) => item.variantId) } },
+    include: { shippingRate: true },
+  });
+
+  const { shippingOre } = await calculateShipping(items, variants);
+  return { shippingOre };
+}
+
 export async function createOrder(
   input: CheckoutInput,
 ): Promise<ActionResult | void> {
@@ -44,14 +91,14 @@ export async function createOrder(
   }
   const data = parsed.data;
 
-  if (data.paymentMethod === "STRIPE" && !stripe) {
-    return { error: "Stripe är inte konfigurerat ännu. Välj Swish istället." };
+  if (!stripe) {
+    return { error: "Betalning är inte konfigurerad ännu. Försök igen senare." };
   }
 
   const variantIds = data.items.map((item) => item.variantId);
   const variants = await prisma.productVariant.findMany({
     where: { id: { in: variantIds } },
-    include: { product: true },
+    include: { product: true, shippingRate: true },
   });
 
   const lineItems = data.items.map((item) => {
@@ -75,14 +122,10 @@ export async function createOrder(
   }
   const items = lineItems as NonNullable<(typeof lineItems)[number]>[];
 
-  const subtotalOre = items.reduce((sum, item) => sum + item.lineTotalOre, 0);
-  const shippingSettings = await prisma.shippingSettings.findUnique({
-    where: { id: 1 },
-  });
-  const flatRateOre = shippingSettings?.flatRateOre ?? 0;
-  const freeThreshold = shippingSettings?.freeShippingThresholdOre;
-  const shippingOre =
-    freeThreshold && subtotalOre >= freeThreshold ? 0 : flatRateOre;
+  const { subtotalOre, shippingOre } = await calculateShipping(
+    data.items,
+    variants,
+  );
   const totalOre = subtotalOre + shippingOre;
 
   const orderNumber = generateOrderNumber();
@@ -111,7 +154,7 @@ export async function createOrder(
         subtotalOre,
         shippingOre,
         totalOre,
-        paymentMethod: data.paymentMethod,
+        paymentMethod: "STRIPE",
         items: { create: items },
       },
     });
@@ -128,50 +171,41 @@ export async function createOrder(
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-  if (data.paymentMethod === "STRIPE" && stripe) {
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      customer_email: data.email,
-      line_items: items.map((item) => ({
-        quantity: item.quantity,
-        price_data: {
-          currency: "sek",
-          unit_amount: item.unitPriceOre,
-          product_data: { name: `${item.productName} – ${item.variantLabel}` },
-        },
-      })),
-      shipping_options: shippingOre
-        ? [
-            {
-              shipping_rate_data: {
-                type: "fixed_amount",
-                fixed_amount: { amount: shippingOre, currency: "sek" },
-                display_name: "Frakt",
-              },
+  const session = await stripe.checkout.sessions.create({
+    mode: "payment",
+    customer_email: data.email,
+    line_items: items.map((item) => ({
+      quantity: item.quantity,
+      price_data: {
+        currency: "sek",
+        unit_amount: item.unitPriceOre,
+        product_data: { name: `${item.productName} – ${item.variantLabel}` },
+      },
+    })),
+    shipping_options: shippingOre
+      ? [
+          {
+            shipping_rate_data: {
+              type: "fixed_amount",
+              fixed_amount: { amount: shippingOre, currency: "sek" },
+              display_name: "Frakt",
             },
-          ]
-        : undefined,
-      success_url: `${siteUrl}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl}/kassa`,
-      metadata: { orderId: order.id },
-    });
-
-    await prisma.order.update({
-      where: { id: order.id },
-      data: { stripeSessionId: session.id },
-    });
-
-    if (!session.url) {
-      return { error: "Kunde inte starta Stripe-betalningen. Försök igen." };
-    }
-
-    redirect(session.url);
-  }
+          },
+        ]
+      : undefined,
+    success_url: `${siteUrl}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${siteUrl}/kassa`,
+    metadata: { orderId: order.id },
+  });
 
   await prisma.order.update({
     where: { id: order.id },
-    data: { swishReference: orderNumber },
+    data: { stripeSessionId: session.id },
   });
 
-  redirect(`/tack/${orderNumber}`);
+  if (!session.url) {
+    return { error: "Kunde inte starta Stripe-betalningen. Försök igen." };
+  }
+
+  redirect(session.url);
 }

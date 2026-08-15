@@ -55,7 +55,6 @@ export default async function AdminOrdersPage() {
                     order.paymentStatus === "PAID" ? "default" : "outline"
                   }
                 >
-                  {order.paymentMethod === "SWISH" ? "Swish" : "Kort"} –{" "}
                   {paymentStatusLabel[order.paymentStatus]}
                 </Badge>
               </TableCell>

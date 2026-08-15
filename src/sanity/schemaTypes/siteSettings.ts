@@ -61,13 +61,6 @@ export const siteSettings = defineType({
           type: "url",
         }),
         defineField({
-          name: "swishPhone",
-          title: "Swish-nummer",
-          type: "string",
-          description:
-            "Visas för kunder som väljer att betala med Swish i kassan.",
-        }),
-        defineField({
           name: "instagramUrl",
           title: "Instagram-länk",
           type: "url",

@@ -36,17 +36,20 @@ export type ProductFormValues = {
     framed: boolean;
     priceKr: number;
     inStock: boolean;
+    shippingRateId: string;
   }[];
 };
 
 export function ProductForm({
   defaultValues,
   categories,
+  shippingRates,
   onSubmit,
   submitLabel,
 }: {
   defaultValues: ProductFormValues;
   categories: { id: string; name: string }[];
+  shippingRates: { id: string; name: string; priceOre: number }[];
   onSubmit: (values: ProductFormValues) => Promise<{ error: string } | void>;
   submitLabel: string;
 }) {
@@ -121,6 +124,8 @@ export function ProductForm({
                       framed: false,
                       priceKr: current[0]?.priceKr ?? 0,
                       inStock: current[0]?.inStock ?? true,
+                      shippingRateId:
+                        current[0]?.shippingRateId ?? shippingRates[0]?.id ?? "",
                     },
                   ]);
                 }
@@ -193,7 +198,7 @@ export function ProductForm({
         </div>
 
         {type === "ORIGINAL" ? (
-          <OriginalPriceField control={control} />
+          <OriginalPriceField control={control} shippingRates={shippingRates} />
         ) : (
           <div>
             <div className="mb-1 flex items-center justify-between">
@@ -208,6 +213,7 @@ export function ProductForm({
                     framed: false,
                     priceKr: 0,
                     inStock: true,
+                    shippingRateId: shippingRates[0]?.id ?? "",
                   })
                 }
               >
@@ -215,8 +221,9 @@ export function ProductForm({
               </Button>
             </div>
             <p className="mb-2 text-xs text-muted-foreground">
-              Varje rad är en storlek/utförande med eget pris i kronor. Klicka
-              &quot;+ Lägg till storlek&quot; för att lägga till fler.
+              Varje rad är en storlek/utförande med eget pris i kronor och en
+              fraktklass. Klicka &quot;+ Lägg till storlek&quot; för att lägga
+              till fler.
             </p>
             <div className="flex flex-col gap-2">
               {fields.map((field, index) => (
@@ -224,6 +231,7 @@ export function ProductForm({
                   key={field.id}
                   control={control}
                   index={index}
+                  shippingRates={shippingRates}
                   onRemove={() => remove(index)}
                 />
               ))}
@@ -253,8 +261,10 @@ export function ProductForm({
 
 function OriginalPriceField({
   control,
+  shippingRates,
 }: {
   control: Control<ProductFormValues>;
+  shippingRates: { id: string; name: string; priceOre: number }[];
 }) {
   const { register, setValue } = useFormContext<ProductFormValues>();
   const inStock = useWatch({ control, name: "variants.0.inStock" });
@@ -266,7 +276,7 @@ function OriginalPriceField({
         Originalmålningar finns bara i ett exemplar och har inga
         storleksvarianter.
       </p>
-      <div className="flex items-center gap-4 rounded-md border border-border p-3">
+      <div className="flex flex-wrap items-center gap-4 rounded-md border border-border p-3">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="original-price" className="text-xs">
             Pris (kr)
@@ -281,6 +291,22 @@ function OriginalPriceField({
               valueAsNumber: true,
             })}
           />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="original-shipping" className="text-xs">
+            Frakt
+          </Label>
+          <select
+            id="original-shipping"
+            {...register("variants.0.shippingRateId", { required: true })}
+            className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
+          >
+            {shippingRates.map((rate) => (
+              <option key={rate.id} value={rate.id}>
+                {rate.name} ({rate.priceOre / 100} kr)
+              </option>
+            ))}
+          </select>
         </div>
         <label className="mt-5 flex items-center gap-1.5 text-sm text-primary">
           <Checkbox
@@ -299,10 +325,12 @@ function OriginalPriceField({
 function VariantRow({
   control,
   index,
+  shippingRates,
   onRemove,
 }: {
   control: Control<ProductFormValues>;
   index: number;
+  shippingRates: { id: string; name: string; priceOre: number }[];
   onRemove: () => void;
 }) {
   const { register, setValue } = useFormContext<ProductFormValues>();
@@ -310,7 +338,7 @@ function VariantRow({
   const inStock = useWatch({ control, name: `variants.${index}.inStock` });
 
   return (
-    <div className="grid grid-cols-[1fr_auto_auto_auto_auto] items-center gap-3 rounded-md border border-border p-3">
+    <div className="grid grid-cols-[1fr_auto_auto_auto_auto_auto] items-center gap-3 rounded-md border border-border p-3">
       <Input
         placeholder="Storlek, t.ex. A4 eller Original"
         {...register(`variants.${index}.size` as const, {
@@ -336,6 +364,18 @@ function VariantRow({
           valueAsNumber: true,
         })}
       />
+      <select
+        {...register(`variants.${index}.shippingRateId` as const, {
+          required: true,
+        })}
+        className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
+      >
+        {shippingRates.map((rate) => (
+          <option key={rate.id} value={rate.id}>
+            {rate.name} ({rate.priceOre / 100} kr)
+          </option>
+        ))}
+      </select>
       <label className="flex items-center gap-1.5 text-sm text-primary">
         <Checkbox
           checked={inStock}

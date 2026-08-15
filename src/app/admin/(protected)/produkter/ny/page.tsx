@@ -4,15 +4,17 @@ import { prisma } from "@/lib/prisma";
 import { createProduct } from "../actions";
 
 export default async function NewProductPage() {
-  const categories = await prisma.category.findMany({
-    orderBy: { name: "asc" },
-  });
+  const [categories, shippingRates] = await Promise.all([
+    prisma.category.findMany({ orderBy: { name: "asc" } }),
+    prisma.shippingRate.findMany({ orderBy: { sortOrder: "asc" } }),
+  ]);
 
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl text-foreground">Ny produkt</h1>
       <ProductForm
         categories={categories}
+        shippingRates={shippingRates}
         submitLabel="Skapa produkt"
         defaultValues={{
           name: "",
@@ -22,7 +24,15 @@ export default async function NewProductPage() {
           status: "DRAFT",
           categoryIds: [],
           images: [],
-          variants: [{ size: "", framed: false, priceKr: 0, inStock: true }],
+          variants: [
+            {
+              size: "",
+              framed: false,
+              priceKr: 0,
+              inStock: true,
+              shippingRateId: shippingRates[0]?.id ?? "",
+            },
+          ],
         }}
         onSubmit={createProduct}
       />

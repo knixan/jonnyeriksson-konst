@@ -21,6 +21,7 @@ function normalizeVariants(values: ProductFormValues) {
         framed: false,
         priceKr: first?.priceKr ?? 0,
         inStock: first?.inStock ?? true,
+        shippingRateId: first?.shippingRateId ?? "",
       },
     ];
   }
@@ -56,6 +57,7 @@ export async function createProduct(values: ProductFormValues) {
             framed: variant.framed,
             priceOre: Math.round(variant.priceKr * 100),
             inStock: variant.inStock,
+            shippingRateId: variant.shippingRateId,
             sortOrder,
           })),
         },
@@ -111,6 +113,7 @@ export async function updateProduct(
           framed: variant.framed,
           priceOre: Math.round(variant.priceKr * 100),
           inStock: variant.inStock,
+          shippingRateId: variant.shippingRateId,
           sortOrder,
         })),
       }),

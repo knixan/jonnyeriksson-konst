@@ -11,16 +11,6 @@ async function requireSession() {
   if (!session) throw new Error("Unauthorized");
 }
 
-export async function markOrderPaid(orderId: string) {
-  await requireSession();
-  await prisma.order.update({
-    where: { id: orderId },
-    data: { paymentStatus: "PAID" },
-  });
-  revalidatePath(`/admin/bestallningar/${orderId}`);
-  revalidatePath("/admin/bestallningar");
-}
-
 export async function updateOrderStatus(orderId: string, formData: FormData) {
   await requireSession();
   const status = String(formData.get("status"));

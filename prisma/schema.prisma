@@ -24,7 +24,6 @@ enum ProductStatus {
 
 enum PaymentMethod {
   STRIPE
-  SWISH
 }
 
 enum PaymentStatus {
@@ -71,22 +70,34 @@ model ProductImage {
 }
 
 model ProductVariant {
-  id         String      @id @default(cuid())
-  productId  String
-  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
-  size       String
-  framed     Boolean     @default(false)
-  priceOre   Int
-  inStock    Boolean     @default(true)
-  sortOrder  Int         @default(0)
-  orderItems OrderItem[]
+  id             String       @id @default(cuid())
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size           String
+  framed         Boolean      @default(false)
+  priceOre       Int
+  inStock        Boolean      @default(true)
+  sortOrder      Int          @default(0)
+  shippingRateId String
+  shippingRate   ShippingRate @relation(fields: [shippingRateId], references: [id])
+  orderItems     OrderItem[]
 
   @@unique([productId, size, framed])
 }
 
+// Fraktklass kopplad till varianter, t.ex. "A4", "A3/A2", "Original (gratis)".
+// Vid kassan används den DYRASTE fraktklassen bland varorna i varukorgen —
+// allt skickas i samma paket, så man betalar inte för flera samtidigt.
+model ShippingRate {
+  id        String           @id @default(cuid())
+  name      String
+  priceOre  Int
+  sortOrder Int              @default(0)
+  variants  ProductVariant[]
+}
+
 model ShippingSettings {
   id                       Int      @id @default(1)
-  flatRateOre              Int      @default(0)
   freeShippingThresholdOre Int?
   updatedAt                DateTime @updatedAt
 }
@@ -110,7 +121,6 @@ model Order {
   paymentStatus   PaymentStatus @default(PENDING)
   status          OrderStatus   @default(NEW)
   stripeSessionId String?       @unique
-  swishReference  String?
   notes           String?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt

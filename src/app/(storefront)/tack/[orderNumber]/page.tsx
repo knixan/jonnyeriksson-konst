@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { ClearCartOnMount } from "@/components/cart/clear-cart-on-mount";
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
-import { sanityFetch } from "@/sanity/lib/live";
-import { SITE_SETTINGS_QUERY, type SiteSettings } from "@/sanity/lib/queries";
 
 export default async function OrderConfirmationPage(
   props: PageProps<"/tack/[orderNumber]">,
@@ -18,10 +16,6 @@ export default async function OrderConfirmationPage(
   if (!order) {
     notFound();
   }
-
-  const { data } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
-  const settings = data as SiteSettings | null;
-  const swishPhone = settings?.contact?.swishPhone;
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-16">
@@ -55,27 +49,13 @@ export default async function OrderConfirmationPage(
         </div>
       </div>
 
-      {order.paymentMethod === "SWISH" ? (
-        <div className="mt-8 rounded-md bg-secondary px-6 py-5 text-secondary-foreground">
-          <h2 className="text-lg text-foreground">Betala med Swish</h2>
-          <p className="mt-2 text-sm">
-            Swisha <strong>{formatPrice(order.totalOre)}</strong> till{" "}
-            <strong>
-              {swishPhone || "(Swish-nummer ej konfigurerat ännu)"}
-            </strong>{" "}
-            och ange <strong>{order.orderNumber}</strong> som meddelande. Vi
-            bekräftar din betalning så snart den kommit in.
-          </p>
-        </div>
-      ) : (
-        <div className="mt-8 rounded-md bg-secondary px-6 py-5 text-secondary-foreground">
-          <p className="text-sm">
-            {order.paymentStatus === "PAID"
-              ? "Din betalning är bekräftad."
-              : "Vi bekräftar din betalning inom kort."}
-          </p>
-        </div>
-      )}
+      <div className="mt-8 rounded-md bg-secondary px-6 py-5 text-secondary-foreground">
+        <p className="text-sm">
+          {order.paymentStatus === "PAID"
+            ? "Din betalning är bekräftad."
+            : "Vi bekräftar din betalning inom kort."}
+        </p>
+      </div>
     </div>
   );
 }

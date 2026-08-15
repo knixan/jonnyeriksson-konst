@@ -11,7 +11,7 @@ export default async function EditProductPage(
 ) {
   const { id } = await props.params;
 
-  const [product, categories] = await Promise.all([
+  const [product, categories, shippingRates] = await Promise.all([
     prisma.product.findUnique({
       where: { id },
       include: {
@@ -21,6 +21,7 @@ export default async function EditProductPage(
       },
     }),
     prisma.category.findMany({ orderBy: { name: "asc" } }),
+    prisma.shippingRate.findMany({ orderBy: { sortOrder: "asc" } }),
   ]);
 
   if (!product) {
@@ -38,6 +39,7 @@ export default async function EditProductPage(
       </div>
       <ProductForm
         categories={categories}
+        shippingRates={shippingRates}
         submitLabel="Spara ändringar"
         defaultValues={{
           name: product.name,
@@ -56,6 +58,7 @@ export default async function EditProductPage(
             framed: variant.framed,
             priceKr: variant.priceOre / 100,
             inStock: variant.inStock,
+            shippingRateId: variant.shippingRateId,
           })),
         }}
         onSubmit={updateProduct.bind(null, product.id)}

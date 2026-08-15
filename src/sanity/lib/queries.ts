@@ -22,7 +22,6 @@ export type SiteSettings = {
     phone?: string;
     email?: string;
     facebookUrl?: string;
-    swishPhone?: string;
     instagramUrl?: string;
     konstSeUrl?: string;
     location?: string;

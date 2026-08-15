@@ -15,7 +15,11 @@ type Variant = {
   priceOre: number;
   inStock: boolean;
 };
-
+// det här return statement är för att rendera en variantväljare som användaren kan använda 
+// för att välja en variant av en produkt. Den visar en lista med knappar för varje variant, 
+// där användaren kan klicka på en knapp för att välja den varianten. När användaren klickar på 
+// "Lägg i varukorg"-knappen, läggs den valda varianten till i kundvagnen och ett meddelande 
+// visas som bekräftar att produkten har lagts till.
 export function VariantSelector({
   productSlug,
   productName,

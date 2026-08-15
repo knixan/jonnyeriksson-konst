@@ -3,12 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { unstable_rethrow } from "next/navigation";
 import Link from "next/link";
-import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { createOrder } from "@/app/(storefront)/kassa/actions";
+import { createOrder, getShippingEstimate } from "@/app/(storefront)/kassa/actions";
 import { useCart } from "@/components/cart/cart-context";
 import { FormField } from "@/components/shared/form-field";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -23,7 +23,6 @@ const formSchema = z.object({
   addressLine2: z.string().optional(),
   postalCode: z.string().min(1, "Ange postnummer"),
   city: z.string().min(1, "Ange ort"),
-  paymentMethod: z.enum(["STRIPE", "SWISH"]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -31,19 +30,31 @@ type FormValues = z.infer<typeof formSchema>;
 export default function CheckoutPage() {
   const { items, subtotalOre } = useCart();
   const [submitting, setSubmitting] = useState(false);
+  const [shippingOre, setShippingOre] = useState<number | null>(null);
 
   const {
     register,
     handleSubmit,
-    control,
-    setValue,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { paymentMethod: "STRIPE" },
   });
 
-  const paymentMethod = useWatch({ control, name: "paymentMethod" });
+  useEffect(() => {
+    if (!items.length) return;
+    let cancelled = false;
+    getShippingEstimate(
+      items.map((item) => ({
+        variantId: item.variantId,
+        quantity: item.quantity,
+      })),
+    ).then((result) => {
+      if (!cancelled) setShippingOre(result.shippingOre);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [items]);
 
   if (!items.length) {
     return (
@@ -110,42 +121,9 @@ export default function CheckoutPage() {
           </FormField>
         </div>
 
-        <fieldset className="mt-4 flex flex-col gap-2">
-          <legend className="mb-1 text-sm text-primary">Betalning</legend>
-          <label
-            className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-sm ${
-              paymentMethod === "STRIPE" ? "border-cta" : "border-border"
-            }`}
-          >
-            <input
-              type="radio"
-              value="STRIPE"
-              checked={paymentMethod === "STRIPE"}
-              onChange={() => setValue("paymentMethod", "STRIPE")}
-            />
-            Kort (Stripe)
-          </label>
-          <label
-            className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-sm ${
-              paymentMethod === "SWISH" ? "border-cta" : "border-border"
-            }`}
-          >
-            <input
-              type="radio"
-              value="SWISH"
-              checked={paymentMethod === "SWISH"}
-              onChange={() => setValue("paymentMethod", "SWISH")}
-            />
-            Swish (manuell betalning)
-          </label>
-          {paymentMethod === "SWISH" ? (
-            <p className="rounded-md bg-secondary px-4 py-3 text-sm text-secondary-foreground">
-              Efter beställning visas ett Swish-nummer och ett ordernummer att
-              ange som meddelande. Betalningen hanteras manuellt och bekräftas
-              av oss.
-            </p>
-          ) : null}
-        </fieldset>
+        <p className="mt-4 rounded-md bg-secondary px-4 py-3 text-sm text-secondary-foreground">
+          Betalning sker säkert via kort (Stripe) i nästa steg.
+        </p>
 
         <Button
           type="submit"
@@ -174,9 +152,22 @@ export default function CheckoutPage() {
           <span>Delsumma</span>
           <span>{formatPrice(subtotalOre)}</span>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Frakt läggs till av oss innan betalning.
-        </p>
+        <div className="flex justify-between text-sm text-muted-foreground">
+          <span>Frakt</span>
+          <span>
+            {shippingOre === null
+              ? "Beräknar…"
+              : shippingOre === 0
+                ? "Fri frakt"
+                : formatPrice(shippingOre)}
+          </span>
+        </div>
+        <div className="flex justify-between border-t border-border pt-3 text-lg">
+          <span className="text-primary">Totalt</span>
+          <span className="text-foreground">
+            {formatPrice(subtotalOre + (shippingOre ?? 0))}
+          </span>
+        </div>
       </aside>
     </div>
   );

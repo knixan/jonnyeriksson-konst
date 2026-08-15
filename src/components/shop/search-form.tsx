@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
-
+// det här return statement är för att rendera ett sökformulär som användaren kan 
+// använda för att söka efter konstverk. Formuläret innehåller en sökikon och ett 
+// textfält där användaren kan skriva in sin sökfråga. När formuläret skickas, 
+// navigerar det till produktsidan med de angivna sökparametrarna.
 export function SearchForm({
   initialValue = "",
   redirectParams,
