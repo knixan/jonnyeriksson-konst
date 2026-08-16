@@ -6,7 +6,9 @@ const features = [
   { icon: "/icon/icon-cloude.png", label: "Fantasi utan gränser" },
   { icon: "/icon/icon-brush.png", label: "Självlärd konstnär" },
 ];
-
+/* Det här return statement är för att rendera en sektion på hemsidan som visar upp olika funktioner eller egenskaper hos konstnären och deras konstverk.
+Sektionen innehåller en bakgrundsfärg och en grid-layout som anpassar sig efter skärmstorleken. 
+Varje funktion representeras av en ikon och en etikett som visas bredvid eller under ikonen beroende på skärmstorleken. */
 export function FeatureStrip() {
   return (
     <section className="bg-secondary">

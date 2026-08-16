@@ -13,7 +13,10 @@ export async function Hero() {
   const imageUrl = hero?.image
     ? urlFor(hero.image).width(1920).height(1200).url()
     : "/hero.png";
-
+/* Det här return statement är för att rendera en hero-sektion på hemsidan som innehåller en bakgrundsbild, en rubrik, en underrubrik och en knapp.
+Om det inte finns någon bild, rubrik eller underrubrik i inställningarna, används standardvärden. 
+Bakgrundsbilden är responsiv och anpassar sig efter skärmstorleken. 
+Rubriken och underrubriken visas ovanpå bilden, och knappen leder användaren till sidan /produkter. */  
   return (
     <section className="relative overflow-hidden bg-background">
       <div className="absolute inset-0">

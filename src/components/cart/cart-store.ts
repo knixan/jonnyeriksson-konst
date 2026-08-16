@@ -7,7 +7,14 @@ export type CartItem = {
   quantity: number;
   imageUrl?: string;
 };
-
+/* Det här är en TypeScript-typdefinition för ett objekt som representerar en artikel i kundvagnen.
+- variantId: En sträng som identifierar den specifika varianten av produkten.
+- productSlug: En sträng som representerar produktens unika identifierare i URL:en.
+- productName: En sträng som innehåller produktens namn.
+- variantLabel: En sträng som beskriver varianten, t.ex. storlek eller färg.
+- priceOre: Ett nummer som representerar priset på artikeln i öre (1/100 av en krona).
+- quantity: Ett nummer som anger hur många av denna artikel som finns i kundvagnen.
+- imageUrl: En valfri sträng som innehåller URL:en till en bild av produkten. */
 const STORAGE_KEY = "jonnykonst-cart";
 
 let items: CartItem[] = [];

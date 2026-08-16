@@ -19,7 +19,10 @@ export async function Footer() {
   const email = contact?.email || fallbackContact.email;
   const location = contact?.location || fallbackContact.location;
   const instagramUrl = contact?.instagramUrl || fallbackContact.instagramUrl;
-
+ /* Det här return statement är för att rendera en footer-sektion på hemsidan som innehåller kontaktinformation och länkar till sociala medier.
+Sektionen innehåller en logotyp, en beskrivning, telefonnummer, e-postadress, plats och länkar till Instagram, Facebook och konst.se. 
+Om det inte finns någon kontaktinformation i inställningarna, används standardvärden. 
+Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
   return (
     <footer id="kontakt" className="bg-footer text-footer-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">

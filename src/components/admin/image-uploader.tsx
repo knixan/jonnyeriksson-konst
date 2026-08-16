@@ -32,7 +32,12 @@ export function ImageUploader({
     onChange([...images, { url }]);
     setUrlInput("");
   };
-
+/*det här return statement är för att rendera en bilduppladdare som användaren kan använda 
+för att ladda upp bilder eller lägga till bildlänkar. Den visar en lista med uppladdade bilder, 
+där användaren kan ta bort en bild genom att klicka på en knapp. Användaren kan också dra och 
+släppa bilder för att ladda upp dem, eller klistra in en bildlänk i ett textfält och klicka på 
+"Lägg till länk"-knappen för att lägga till bilden. När en bild laddas upp eller läggs till, 
+visas ett meddelande som bekräftar att bilden har lagts till.*/
   return (
     <div className="flex flex-col gap-3">
       {images.length > 0 ? (

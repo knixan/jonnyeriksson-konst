@@ -48,7 +48,11 @@ export function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [searchOpen]);
-
+/* Det här return statement är för att rendera en navigeringsmeny (navbar) som visas högst upp på sidan.
+Navbar innehåller en logotyp som länkar till startsidan, en lista med navigeringslänkar, en sökknapp som öppnar ett sökformulär och en kundvagnsknapp. 
+Om användaren är på startsidan, är navbaren transparent och ligger ovanpå innehållet. 
+Om användaren är på någon annan sida, är navbaren klistrad högst upp med en bakgrundsfärg och en suddig effekt. 
+På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsmeny med samma länkar och sökformulär. */
   return (
     <header
       className={

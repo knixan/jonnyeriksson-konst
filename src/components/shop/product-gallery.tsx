@@ -1,7 +1,10 @@
 import Image from "next/image";
 
 import { isOptimizableImageUrl } from "@/lib/images";
-// det här return statement är för att rendera en produktgalleri som visar en lista med bilder av produkten. Om det inte finns några bilder visas ett meddelande "Ingen bild ännu". Annars renderas varje bild i en div med en specifik aspektförhållande och bakgrundsfärg. Den första bilden prioriteras för snabbare laddning.
+/* det här return statement är för att rendera en produktgalleri som visar en
+lista med bilder av produkten. Om det inte finns några bilder visas ett meddelande
+"Ingen bild ännu". Annars renderas varje bild i en div med en specifik aspektförhållande
+och bakgrundsfärg. Den första bilden prioriteras för snabbare laddning.*/
 export function ProductGallery({
   images,
   alt,
