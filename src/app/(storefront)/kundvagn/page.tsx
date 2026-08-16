@@ -8,7 +8,8 @@ import { useCart } from "@/components/cart/cart-context";
 import { buttonVariants } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import { isOptimizableImageUrl } from "@/lib/images";
-
+/* komponent för varukorg-sidan, med lista över produkter i varukorgen, möjlighet att ändra antal eller ta bort produkter, 
+samt en sammanfattning av delsumma och länk till kassan. Använder useCart-hooken för att hantera varukorgens innehåll. */
 export default function CartPage() {
   const { items, setQuantity, removeItem, subtotalOre } = useCart();
 

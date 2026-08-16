@@ -6,6 +6,8 @@ import { Hero } from "@/components/home/hero";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { getLatestProducts } from "@/lib/products";
 
+/* komponent för startsidan, som visar en hero-sektion, en feature-strip, en lista över de senaste produkterna och en about-sektion. 
+Använder getLatestProducts-funktionen för att hämta de senaste produkterna som ska visas i produktgalleriet. */
 export default async function Home() {
   const products = await getLatestProducts(8);
 

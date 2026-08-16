@@ -4,6 +4,8 @@ import { ProductGallery } from "@/components/shop/product-gallery";
 import { VariantSelector } from "@/components/shop/variant-selector";
 import { getProductBySlug } from "@/lib/products";
 
+/* komponent för produktsidan, som visar produktens bilder, namn, beskrivning, kategorier och varianter. 
+Använder getProductBySlug-funktionen för att hämta produktdata baserat på slug-parametern. Om produkten inte hittas visas en 404-sida. */
 export default async function ProductPage(
   props: PageProps<"/produkter/[slug]">,
 ) {

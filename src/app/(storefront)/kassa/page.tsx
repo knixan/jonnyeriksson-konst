@@ -15,6 +15,12 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatPrice } from "@/lib/format";
 
+/* komponent för kassa-sidan, med formulär för namn, e-post, telefon, adress, postnummer och ort, 
+samt en sammanfattning av ordern med delsumma, frakt och totalpris. 
+Använder react-hook-form och zod för validering och hantering av formulärdata. 
+Vid inskickning skapas en order via createOrder-funktionen och användaren får feedback via toast-meddelanden. 
+Fraktkostnaden beräknas via getShippingEstimate-funktionen baserat på varukorgens innehåll. */
+
 const formSchema = z.object({
   name: z.string().min(1, "Ange namn"),
   email: z.email("Ange en giltig e-postadress"),

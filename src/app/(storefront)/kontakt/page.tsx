@@ -18,6 +18,9 @@ const formSchema = z.object({
   message: z.string().min(1, "Skriv ett meddelande"),
 });
 
+/* komponent för kontakt-sidan, med formulär för namn, e-post och meddelande. Använder react-hook-form och zod för validering och hantering av formulärdata. 
+Vid inskickning skickas meddelandet via sendContactMessage-funktionen och användaren får feedback via toast-meddelanden. */
+
 type FormValues = z.infer<typeof formSchema>;
 
 export default function ContactPage() {

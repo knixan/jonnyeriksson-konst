@@ -5,7 +5,8 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
-
+/* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort. 
+Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
 const checkoutSchema = z.object({
   name: z.string().min(1),
   email: z.email(),

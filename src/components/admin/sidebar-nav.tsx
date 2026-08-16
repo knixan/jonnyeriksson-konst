@@ -7,7 +7,7 @@ const links = [
   { href: "/admin/bestallningar", label: "Beställningar" },
   { href: "/admin/frakt", label: "Frakt" },
 ];
-
+/* komponent för sidomenyn i adminpanelen, med länkar till olika sektioner som översikt, produkter, kategorier, beställningar och frakt */
 export function SidebarNav() {
   return (
     <nav className="flex flex-col gap-1">

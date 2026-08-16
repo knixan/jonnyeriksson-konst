@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { ClearCartOnMount } from "@/components/cart/clear-cart-on-mount";
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
-
+/* komponent för orderbekräftelse-sidan, som visar en tack-sida med ordernummer, lista över beställda produkter, 
+fraktkostnad och totalpris. Använder prisma för att hämta orderdata baserat på ordernummer-parametern. 
+Om ordern inte hittas visas en 404-sida. */
 export default async function OrderConfirmationPage(
   props: PageProps<"/tack/[orderNumber]">,
 ) {

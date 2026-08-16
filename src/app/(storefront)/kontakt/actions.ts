@@ -9,7 +9,8 @@ const contactSchema = z.object({
   email: z.email(),
   message: z.string().min(1),
 });
-
+/* valideringsschema för kontaktformuläret, med fält för namn, e-post och meddelande. 
+Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
 export type ContactInput = z.infer<typeof contactSchema>;
 
 type ActionResult = { error: string } | { success: true };

@@ -12,6 +12,9 @@ import {
 } from "react-hook-form";
 import { toast } from "sonner";
 
+/* form för produkter, med fält för namn, slug, beskrivning, typ, status, kategorier, 
+bilder och varianter (storlek, inramad, pris, i lager, fraktklass) */
+
 import {
   ImageUploader,
   type UploadedImage,
