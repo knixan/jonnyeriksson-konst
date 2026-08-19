@@ -9,7 +9,8 @@ import {
   updateShippingRate,
   updateShippingSettings,
 } from "./actions";
-
+// Den här sidan är skyddad och kräver att användaren är inloggad.
+// Om användaren inte är inloggad kommer de att omdirigeras till inloggningssidan.  
 export default async function AdminShippingPage() {
   const [settings, shippingRates] = await Promise.all([
     prisma.shippingSettings.findUnique({ where: { id: 1 } }),
@@ -62,6 +63,7 @@ export default async function AdminShippingPage() {
                     name="priceKr"
                     type="number"
                     step="1"
+                    min="0"
                     defaultValue={rate.priceOre / 100}
                     required
                     className="w-24"
@@ -100,6 +102,7 @@ export default async function AdminShippingPage() {
               name="priceKr"
               type="number"
               step="1"
+              min="0"
               defaultValue={0}
               required
               className="w-24"
@@ -126,8 +129,9 @@ export default async function AdminShippingPage() {
               name="freeShippingThresholdKr"
               type="number"
               step="1"
+              min="0"
               defaultValue={
-                settings?.freeShippingThresholdOre
+                settings?.freeShippingThresholdOre != null
                   ? settings.freeShippingThresholdOre / 100
                   : ""
               }

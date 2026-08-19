@@ -12,5 +12,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/((?!login).*)"],
+  matcher: [
+    "/admin",
+    "/admin/((?!login|glomt-losenord|aterstall-losenord).*)",
+  ],
 };

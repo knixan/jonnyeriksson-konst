@@ -7,5 +7,9 @@ import { client } from "./client";
 export const { sanityFetch, SanityLive } = defineLive({
   client,
   serverToken: process.env.SANITY_API_READ_TOKEN,
-  browserToken: process.env.SANITY_API_READ_TOKEN,
+  // Standalone draft-preview isn't used in this app (no draft-mode route or
+  // Presentation Tool), so no token needs to be shared with the browser —
+  // reusing the privileged read token here would ship it to the client the
+  // moment draft mode is ever enabled.
+  browserToken: false,
 });

@@ -41,7 +41,8 @@ export async function sendContactMessage(
       subject: `Nytt meddelande från ${name} (jonnyeriksson.art)`,
       text: `Namn: ${name}\nE-post: ${email}\n\n${message}`,
     });
-  } catch {
+  } catch (error) {
+    console.error("Kunde inte skicka kontaktformulär-mail:", error);
     return { error: "Kunde inte skicka meddelandet. Försök igen senare." };
   }
 

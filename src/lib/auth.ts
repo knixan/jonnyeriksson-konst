@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 
+import { mailer } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
 
 /* Det här return statement är för att konfigurera autentisering med Better Auth.
@@ -13,5 +14,19 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     disableSignUp: true,
+    sendResetPassword: async ({ user, url }) => {
+      if (!mailer) {
+        console.error(
+          "Kan inte skicka återställningsmejl: SMTP är inte konfigurerat.",
+        );
+        return;
+      }
+      await mailer.sendMail({
+        from: process.env.SMTP_USER,
+        to: user.email,
+        subject: "Återställ ditt lösenord – jonnyeriksson.art",
+        text: `Klicka på länken för att återställa ditt lösenord:\n\n${url}\n\nOm du inte begärde detta kan du ignorera det här mejlet.`,
+      });
+    },
   },
 });

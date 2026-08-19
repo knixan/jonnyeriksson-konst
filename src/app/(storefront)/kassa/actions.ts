@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { variantLabel } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 /* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort. 
@@ -64,7 +65,9 @@ async function calculateShipping(
     ),
   );
   const shippingOre =
-    freeThreshold && subtotalOre >= freeThreshold ? 0 : highestShippingRateOre;
+    freeThreshold != null && subtotalOre >= freeThreshold
+      ? 0
+      : highestShippingRateOre;
 
   return { subtotalOre, shippingOre };
 }
@@ -108,7 +111,7 @@ export async function createOrder(
     return {
       variantId: variant.id,
       productName: variant.product.name,
-      variantLabel: variant.framed ? `${variant.size}, inramad` : variant.size,
+      variantLabel: variantLabel(variant.size, variant.framed),
       unitPriceOre: variant.priceOre,
       quantity: item.quantity,
       lineTotalOre: variant.priceOre * item.quantity,

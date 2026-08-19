@@ -1,16 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/require-session";
 import type { ProductFormValues } from "@/components/admin/product-form";
-
-async function requireSession() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) throw new Error("Unauthorized");
-}
 
 function normalizeVariants(values: ProductFormValues) {
   if (values.type === "ORIGINAL") {
@@ -33,6 +27,12 @@ export async function createProduct(values: ProductFormValues) {
 
   if (!values.name || !values.slug) {
     return { error: "Namn och slug krävs." };
+  }
+  if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
+    return {
+      error:
+        "Välj en fraktklass för varje storlek. Skapa en fraktklass under Frakt först om ingen finns än.",
+    };
   }
 
   try {
@@ -81,6 +81,12 @@ export async function updateProduct(
 
   if (!values.name || !values.slug) {
     return { error: "Namn och slug krävs." };
+  }
+  if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
+    return {
+      error:
+        "Välj en fraktklass för varje storlek. Skapa en fraktklass under Frakt först om ingen finns än.",
+    };
   }
 
   try {

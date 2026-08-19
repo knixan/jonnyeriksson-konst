@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { authClient } from "@/lib/auth-client";
@@ -61,6 +62,12 @@ export default function AdminLoginPage() {
           {submitting ? "Loggar in…" : "Logga in"}
         </Button>
       </form>
+      <Link
+        href="/admin/glomt-losenord"
+        className="text-sm text-muted-foreground underline hover:text-foreground"
+      >
+        Glömt lösenord?
+      </Link>
     </div>
   );
 }

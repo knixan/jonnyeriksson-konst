@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { sendOrderConfirmationEmail } from "@/lib/order-email";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 
@@ -33,10 +34,17 @@ export async function POST(req: NextRequest) {
     const session = event.data.object;
     const orderId = session.metadata?.orderId;
     if (orderId) {
-      await prisma.order.update({
+      const order = await prisma.order.findUnique({
         where: { id: orderId },
-        data: { paymentStatus: "PAID" },
+        include: { items: true },
       });
+      if (order && order.paymentStatus !== "PAID") {
+        await prisma.order.update({
+          where: { id: orderId },
+          data: { paymentStatus: "PAID" },
+        });
+        await sendOrderConfirmationEmail(order);
+      }
     }
   }
 

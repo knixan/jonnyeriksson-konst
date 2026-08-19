@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -94,6 +95,15 @@ export function ProductForm({
   return (
     <FormProvider {...form}>
       <form onSubmit={submit} className="flex flex-col gap-6">
+        {shippingRates.length === 0 ? (
+          <p className="rounded-md border border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            Du måste skapa minst en fraktklass innan du kan spara produkter.{" "}
+            <Link href="/admin/frakt" className="underline">
+              Gå till Frakt-inställningarna
+            </Link>
+            .
+          </p>
+        ) : null}
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="product-name">Namn</Label>
@@ -210,6 +220,7 @@ export function ProductForm({
                 type="button"
                 variant="cta"
                 size="sm"
+                disabled={shippingRates.length === 0}
                 onClick={() =>
                   append({
                     size: "",
@@ -252,7 +263,7 @@ export function ProductForm({
           type="submit"
           variant="cta"
           size="lg"
-          disabled={submitting}
+          disabled={submitting || shippingRates.length === 0}
           className="w-fit"
         >
           {submitting ? "Sparar…" : submitLabel}

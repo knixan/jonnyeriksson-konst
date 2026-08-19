@@ -29,7 +29,9 @@ export default async function AdminLayout({
           </span>
           <SignOutButton />
         </header>
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-6">
+          <div className="max-w-4xl">{children}</div>
+        </main>
       </div>
     </div>
   );

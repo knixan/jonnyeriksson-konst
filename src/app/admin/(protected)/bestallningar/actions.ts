@@ -1,15 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-
-async function requireSession() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) throw new Error("Unauthorized");
-}
+import { requireSession } from "@/lib/require-session";
 
 export async function updateOrderStatus(orderId: string, formData: FormData) {
   await requireSession();
