@@ -10,7 +10,8 @@ Om det inte finns någon bild, rubrik eller beskrivning i inställningarna, anv�
 Bilden är responsiv och anpassar sig efter skärmstorleken. 
 Rubriken och beskrivningen visas bredvid bilden på större skärmar och under bilden på mindre skärmar. */
 const fallbackHeading = "Om konstnären";
-const fallbackBody = "Min konst sträcker sig från lekfulla, färgstarka motiv skapade för de allra minsta till mer livfulla verk med en modern känsla. Jag hämtar inspiration från platser, föremål och ögonblick som väcker känslor eller lämnar ett bestående intryck hos mig.";
+const fallbackBody =
+  "Min konst sträcker sig från lekfulla, färgstarka motiv skapade för de allra minsta till mer livfulla verk med en modern känsla. Jag hämtar inspiration från platser, föremål och ögonblick som väcker känslor eller lämnar ett bestående intryck hos mig.";
 
 export async function AboutSection() {
   const { data } = await sanityFetch({ query: SITE_SETTINGS_QUERY });

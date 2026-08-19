@@ -24,7 +24,11 @@ export default async function ProductsPage(props: PageProps<"/produkter">) {
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="flex flex-wrap items-center justify-between gap-6">
         <h1 className="text-4xl text-foreground">
-          {search ? `Sökresultat för "${search}"` : type ? pageTitles[type] : "Konstverk"}
+          {search
+            ? `Sökresultat för "${search}"`
+            : type
+              ? pageTitles[type]
+              : "Konstverk"}
         </h1>
         <SearchForm
           initialValue={search}

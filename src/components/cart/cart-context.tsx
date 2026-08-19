@@ -10,7 +10,7 @@ export function useCart() {
     cartStore.getSnapshot,
     cartStore.getServerSnapshot,
   );
-/* Det här return statement är för att hämta kundvagnens innehåll och funktioner som användaren kan använda för att hantera kundvagnen. Det returnerar ett objekt som innehåller en lista med artiklar i kundvagnen (items), 
+  /* Det här return statement är för att hämta kundvagnens innehåll och funktioner som användaren kan använda för att hantera kundvagnen. Det returnerar ett objekt som innehåller en lista med artiklar i kundvagnen (items), 
 antalet artiklar (itemCount), summan av priserna för alla artiklar (subtotalOre), 
 och funktioner för att lägga till, ta bort, ändra kvantitet och tömma kundvagnen. */
 

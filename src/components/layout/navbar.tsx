@@ -48,7 +48,7 @@ export function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [searchOpen]);
-/* Det här return statement är för att rendera en navigeringsmeny (navbar) som visas högst upp på sidan.
+  /* Det här return statement är för att rendera en navigeringsmeny (navbar) som visas högst upp på sidan.
 Navbar innehåller en logotyp som länkar till startsidan, en lista med navigeringslänkar, en sökknapp som öppnar ett sökformulär och en kundvagnsknapp. 
 Om användaren är på startsidan, är navbaren transparent och ligger ovanpå innehållet. 
 Om användaren är på någon annan sida, är navbaren klistrad högst upp med en bakgrundsfärg och en suddig effekt. 
@@ -76,7 +76,11 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
 
         <nav className="hidden items-center gap-6 text-md text-primary md:flex">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-accent">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:text-accent"
+            >
               {link.label}
             </Link>
           ))}
@@ -141,7 +145,11 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
           <SearchForm />
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="py-2 hover:text-accent">
+              <Link
+                key={link.href}
+                href={link.href}
+                className="py-2 hover:text-accent"
+              >
                 {link.label}
               </Link>
             ))}

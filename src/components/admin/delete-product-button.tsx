@@ -16,14 +16,14 @@ export function DeleteProductButton({
 }) {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
-// Returner en knapp som användaren kan klicka på för att ta bort en produkt. 
-// När användaren klickar på knappen, visas en bekräftelsedialog som frågar 
-// om de verkligen vill ta bort produkten. Om användaren bekräftar, 
-// anropas deleteProduct-funktionen för att ta bort produkten från databasen. 
-// Under tiden som produkten tas bort, ändras knappens text till 
-// "Tar bort…" och knappen inaktiveras. Om borttagningen lyckas, 
-// visas ett meddelande som bekräftar att produkten har tagits bort och sidan uppdateras. 
-// Om borttagningen misslyckas, visas ett felmeddelande och knappen återställs till sitt ursprungliga tillstånd.
+  // Returner en knapp som användaren kan klicka på för att ta bort en produkt.
+  // När användaren klickar på knappen, visas en bekräftelsedialog som frågar
+  // om de verkligen vill ta bort produkten. Om användaren bekräftar,
+  // anropas deleteProduct-funktionen för att ta bort produkten från databasen.
+  // Under tiden som produkten tas bort, ändras knappens text till
+  // "Tar bort…" och knappen inaktiveras. Om borttagningen lyckas,
+  // visas ett meddelande som bekräftar att produkten har tagits bort och sidan uppdateras.
+  // Om borttagningen misslyckas, visas ett felmeddelande och knappen återställs till sitt ursprungliga tillstånd.
   return (
     <Button
       type="button"

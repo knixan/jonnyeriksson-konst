@@ -138,7 +138,9 @@ export function ProductForm({
                       priceKr: current[0]?.priceKr ?? 0,
                       inStock: current[0]?.inStock ?? true,
                       shippingRateId:
-                        current[0]?.shippingRateId ?? shippingRates[0]?.id ?? "",
+                        current[0]?.shippingRateId ??
+                        shippingRates[0]?.id ??
+                        "",
                     },
                   ]);
                 }

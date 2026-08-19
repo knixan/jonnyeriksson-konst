@@ -19,7 +19,7 @@ export async function Footer() {
   const email = contact?.email || fallbackContact.email;
   const location = contact?.location || fallbackContact.location;
   const instagramUrl = contact?.instagramUrl || fallbackContact.instagramUrl;
- /* Det här return statement är för att rendera en footer-sektion på hemsidan som innehåller kontaktinformation och länkar till sociala medier.
+  /* Det här return statement är för att rendera en footer-sektion på hemsidan som innehåller kontaktinformation och länkar till sociala medier.
 Sektionen innehåller en logotyp, en beskrivning, telefonnummer, e-postadress, plats och länkar till Instagram, Facebook och konst.se. 
 Om det inte finns någon kontaktinformation i inställningarna, används standardvärden. 
 Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
@@ -27,17 +27,17 @@ Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
     <footer id="kontakt" className="bg-footer text-footer-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div>
-             <Link
-          href="/"
-          className="flex flex-col items-start leading-none text-primary-foreground"
-        >
-          <span className="font-script text-xl sm:text-5xl">
-            Jonny Eriksson
-          </span>
-          <span className="mt-1 self-center text-xs tracking-[0.35em] text-primary-foreground uppercase">
-            Konst
-          </span>
-        </Link>
+          <Link
+            href="/"
+            className="flex flex-col items-start leading-none text-primary-foreground"
+          >
+            <span className="font-script text-xl sm:text-5xl">
+              Jonny Eriksson
+            </span>
+            <span className="mt-1 self-center text-xs tracking-[0.35em] text-primary-foreground uppercase">
+              Konst
+            </span>
+          </Link>
           {footerText ? (
             <p className="mt-2 max-w-sm text-sm text-footer-foreground/70">
               {footerText}
@@ -133,7 +133,8 @@ Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
         </div>
       </div>
       <div className="border-t border-footer-foreground/10 px-6 py-4 text-center text-xs text-footer-foreground/50">
-        © {new Date().getFullYear()} Jonny Eriksson - Kod och Design av Josefine Eriksson
+        © {new Date().getFullYear()} Jonny Eriksson - Kod och Design av Josefine
+        Eriksson
       </div>
     </footer>
   );

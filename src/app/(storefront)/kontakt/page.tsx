@@ -51,8 +51,8 @@ export default function ContactPage() {
     <div className="mx-auto max-w-xl px-6 py-16">
       <h1 className="text-4xl text-foreground">Kontakt</h1>
       <p className="mt-3 text-muted-foreground">
-        Har du en fråga om ett konstverk, en beställning eller vill du bara
-        säga hej? Skriv gärna ett meddelande så hör jag av mig.
+        Har du en fråga om ett konstverk, en beställning eller vill du bara säga
+        hej? Skriv gärna ett meddelande så hör jag av mig.
       </p>
 
       {sent ? (

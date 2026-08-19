@@ -15,7 +15,7 @@ export default async function ProductPage(
   if (!product) {
     notFound();
   }
-//   if (!product) {
+  //   if (!product) {
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-2">
       <ProductGallery images={product.images} alt={product.name} />

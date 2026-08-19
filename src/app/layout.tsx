@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Libre_Baskerville, WindSong } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Libre_Baskerville,
+  WindSong,
+} from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 import { SanityLive } from "@/sanity/lib/live";

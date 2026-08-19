@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
   const image = product.images[0];
   const prices = product.variants.map((variant) => variant.priceOre);
   const fromPrice = prices.length ? Math.min(...prices) : null;
-/* Det här return statement är för att rendera en produktkort som användaren
+  /* Det här return statement är för att rendera en produktkort som användaren
 kan klicka på för att gå till produktens detaljsida. Kortet innehåller en bild av produkten, produktnamnet, 
 kategorierna och priset (om det finns). Om produkten har flera varianter visas "Från" innan priset.*/
   return (

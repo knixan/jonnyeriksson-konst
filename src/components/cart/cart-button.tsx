@@ -7,7 +7,7 @@ import { useCart } from "@/components/cart/cart-context";
 
 export function CartButton() {
   const { itemCount } = useCart();
-/* Det här return statement är för att rendera en knapp som användaren kan klicka på för att gå till kundvagnen.
+  /* Det här return statement är för att rendera en knapp som användaren kan klicka på för att gå till kundvagnen.
 Om det finns artiklar i kundvagnen, visas en röd cirkel med antalet artiklar ovanpå kundvagnsikonen. 
 När användaren klickar på knappen, navigeras de till sidan /kundvagn. */
   return (

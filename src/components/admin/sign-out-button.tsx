@@ -7,7 +7,7 @@ import { authClient } from "@/lib/auth-client";
 
 export function SignOutButton() {
   const router = useRouter();
-/* Det här return statement är för att rendera en knapp som administratören kan 
+  /* Det här return statement är för att rendera en knapp som administratören kan 
 klicka på för att logga ut från adminpanelen. 
 När knappen klickas, anropas authClient.signOut() för att logga ut användaren, 
 och sedan omdirigeras användaren till inloggningssidan (/admin/login) och sidan uppdateras. */

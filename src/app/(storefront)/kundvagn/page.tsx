@@ -107,7 +107,11 @@ export default function CartPage() {
 
       <Link
         href="/kassa"
-        className={buttonVariants({ variant: "cta", size: "lg", className: "mt-6 w-full" })}
+        className={buttonVariants({
+          variant: "cta",
+          size: "lg",
+          className: "mt-6 w-full",
+        })}
       >
         Till kassan
       </Link>

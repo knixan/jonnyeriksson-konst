@@ -60,8 +60,8 @@ async function calculateShipping(
     0,
     ...items.map(
       (item) =>
-        variants.find((v) => v.id === item.variantId)?.shippingRate
-          .priceOre ?? 0,
+        variants.find((v) => v.id === item.variantId)?.shippingRate.priceOre ??
+        0,
     ),
   );
   const shippingOre =
@@ -96,7 +96,9 @@ export async function createOrder(
   const data = parsed.data;
 
   if (!stripe) {
-    return { error: "Betalning är inte konfigurerad ännu. Försök igen senare." };
+    return {
+      error: "Betalning är inte konfigurerad ännu. Försök igen senare.",
+    };
   }
 
   const variantIds = data.items.map((item) => item.variantId);

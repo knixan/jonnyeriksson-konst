@@ -15,7 +15,7 @@ export function CategoryFilter({
   activeType?: "ORIGINAL" | "PRINT";
 }) {
   const typeQuery = activeType ? `typ=${activeType}` : "";
-/* den här return statement är för att rendera en lista med kategorilänkar som användaren kan
+  /* den här return statement är för att rendera en lista med kategorilänkar som användaren kan
 klicka på för att filtrera produkter baserat på kategori och typ (om det finns en aktiv typ).
 Den använder Next.js Link-komponenten för navigering och cn-funktionen för att hantera CSS-klasser
 baserat på om en kategori är aktiv eller inte.*/

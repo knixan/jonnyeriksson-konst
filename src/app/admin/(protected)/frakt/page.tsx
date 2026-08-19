@@ -10,7 +10,7 @@ import {
   updateShippingSettings,
 } from "./actions";
 // Den här sidan är skyddad och kräver att användaren är inloggad.
-// Om användaren inte är inloggad kommer de att omdirigeras till inloggningssidan.  
+// Om användaren inte är inloggad kommer de att omdirigeras till inloggningssidan.
 export default async function AdminShippingPage() {
   const [settings, shippingRates] = await Promise.all([
     prisma.shippingSettings.findUnique({ where: { id: 1 } }),
@@ -23,8 +23,8 @@ export default async function AdminShippingPage() {
         <h1 className="text-3xl text-foreground">Frakt</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Varje storleksvariant kopplas till en fraktklass i produktformuläret.
-          Innehåller en beställning flera fraktklasser tas bara den dyraste
-          — allt skickas i samma paket.
+          Innehåller en beställning flera fraktklasser tas bara den dyraste —
+          allt skickas i samma paket.
         </p>
       </div>
 
@@ -116,10 +116,7 @@ export default async function AdminShippingPage() {
 
       <div className="flex flex-col gap-4">
         <Label>Fri frakt</Label>
-        <form
-          action={updateShippingSettings}
-          className="flex flex-col gap-4"
-        >
+        <form action={updateShippingSettings} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="freeShippingThresholdKr">
               Fri frakt över (kr, valfritt)

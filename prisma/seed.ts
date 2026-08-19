@@ -26,7 +26,12 @@ async function main() {
   const shippingA4 = await prisma.shippingRate.upsert({
     where: { id: "shipping-rate-a4" },
     update: {},
-    create: { id: "shipping-rate-a4", name: "A4", priceOre: 4900, sortOrder: 0 },
+    create: {
+      id: "shipping-rate-a4",
+      name: "A4",
+      priceOre: 4900,
+      sortOrder: 0,
+    },
   });
 
   const shippingA3A2 = await prisma.shippingRate.upsert({

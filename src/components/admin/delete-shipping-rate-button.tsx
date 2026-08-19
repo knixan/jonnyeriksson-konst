@@ -17,7 +17,7 @@ export function DeleteShippingRateButton({
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
 
-  // knapp för att ta bort fraktklass, med bekräftelse och toast-meddelanden  
+  // knapp för att ta bort fraktklass, med bekräftelse och toast-meddelanden
 
   return (
     <Button

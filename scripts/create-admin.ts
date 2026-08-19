@@ -28,7 +28,14 @@ async function main() {
 
   await prisma.$transaction([
     prisma.user.create({
-      data: { id: userId, email, name, emailVerified: false, createdAt: now, updatedAt: now },
+      data: {
+        id: userId,
+        email,
+        name,
+        emailVerified: false,
+        createdAt: now,
+        updatedAt: now,
+      },
     }),
     prisma.account.create({
       data: {
