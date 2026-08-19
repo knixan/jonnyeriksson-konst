@@ -13,8 +13,8 @@ import {
 } from "react-hook-form";
 import { toast } from "sonner";
 
-/* form för produkter, med fält för namn, slug, beskrivning, typ, status, kategorier, 
-bilder och varianter (storlek, inramad, pris, i lager, fraktklass) */
+/* form för produkter, med fält för namn, slug, beskrivning, typ, status, kategorier,
+bilder och varianter (storlek, pris, i lager, fraktklass) */
 
 import {
   ImageUploader,
@@ -350,26 +350,16 @@ function VariantRow({
   onRemove: () => void;
 }) {
   const { register, setValue } = useFormContext<ProductFormValues>();
-  const framed = useWatch({ control, name: `variants.${index}.framed` });
   const inStock = useWatch({ control, name: `variants.${index}.inStock` });
 
   return (
-    <div className="grid grid-cols-[1fr_auto_auto_auto_auto_auto] items-center gap-3 rounded-md border border-border p-3">
+    <div className="grid grid-cols-[1fr_auto_auto_auto_auto] items-center gap-3 rounded-md border border-border p-3">
       <Input
         placeholder="Storlek, t.ex. A4 eller Original"
         {...register(`variants.${index}.size` as const, {
           required: true,
         })}
       />
-      <label className="flex items-center gap-1.5 text-sm text-primary">
-        <Checkbox
-          checked={framed}
-          onCheckedChange={(checked) =>
-            setValue(`variants.${index}.framed`, checked === true)
-          }
-        />
-        Inramad
-      </label>
       <Input
         type="number"
         step="1"
