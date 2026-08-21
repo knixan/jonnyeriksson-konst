@@ -18,9 +18,7 @@ const checkoutSchema = z.object({
     .regex(/^[0-9+\-\s()]+$/, "Ogiltigt telefonnummer"),
   addressLine1: z.string().min(1).max(200),
   addressLine2: z.string().max(200).optional(),
-  postalCode: z
-    .string()
-    .regex(/^\d{3}\s?\d{2}$/, "Ogiltigt postnummer"),
+  postalCode: z.string().regex(/^\d{3}\s?\d{2}$/, "Ogiltigt postnummer"),
   city: z.string().min(1).max(100),
   // Genereras en gång per kassaförsök på klienten (crypto.randomUUID()) och
   // skickas med varje anrop av createOrder — förhindrar att dubbelklick eller

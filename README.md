@@ -4,17 +4,17 @@ Webbutik för konstnär Jonny Eriksson (Hallsberg). Kunder kan bläddra bland or
 
 ## Teknikstack
 
-| Del                                     | Teknik                                        |
-| --------------------------------------- | --------------------------------------------- |
-| Ramverk                                 | Next.js 16 (App Router)                       |
-| UI                                      | React 19, Tailwind CSS 4, shadcn/ui (base-ui) |
-| Innehåll (hero, om konstnären, kontakt) | Sanity CMS                                    |
-| Produkter, kategorier, ordrar, frakt    | PostgreSQL + Prisma ORM                       |
-| Admin-inloggning                        | better-auth (e-post/lösenord, glömt/byt lösenord) |
-| Betalning                               | Stripe Checkout + manuell Swish               |
-| Bilduppladdning                         | UploadThing                                   |
-| Formulär                                | React Hook Form + Zod                         |
-| E-post (kontakt, orderbekräftelse, återställ lösenord) | nodemailer (SMTP)               |
+| Del                                                    | Teknik                                            |
+| ------------------------------------------------------ | ------------------------------------------------- |
+| Ramverk                                                | Next.js 16 (App Router)                           |
+| UI                                                     | React 19, Tailwind CSS 4, shadcn/ui (base-ui)     |
+| Innehåll (hero, om konstnären, kontakt)                | Sanity CMS                                        |
+| Produkter, kategorier, ordrar, frakt                   | PostgreSQL + Prisma ORM                           |
+| Admin-inloggning                                       | better-auth (e-post/lösenord, glömt/byt lösenord) |
+| Betalning                                              | Stripe Checkout + manuell Swish                   |
+| Bilduppladdning                                        | UploadThing                                       |
+| Formulär                                               | React Hook Form + Zod                             |
+| E-post (kontakt, orderbekräftelse, återställ lösenord) | nodemailer (SMTP)                                 |
 
 ## Kom igång
 
@@ -30,17 +30,17 @@ Kopiera `.env.example` till `.env` och fyll i värdena:
 cp .env.example .env
 ```
 
-| Variabel                                                                             | Används till                                                                                              |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                                       | Postgres-anslutning                                                                                       |
-| `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL`                                             | Admin-autentisering (inloggning, glömt/byt lösenord)                                                      |
+| Variabel                                                                             | Används till                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                       | Postgres-anslutning                                                                                                                                                                                                                                         |
+| `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL`                                             | Admin-autentisering (inloggning, glömt/byt lösenord)                                                                                                                                                                                                        |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS`                                | E-postutskick via nodemailer — kontaktformulär, orderbekräftelser, återställ lösenord. Gmail kräver ett [app-lösenord](https://myaccount.google.com/apppasswords), inte det vanliga lösenordet. Utan dessa visas vänliga felmeddelanden istället för krasch |
-| `CONTACT_EMAIL_TO`                                                                   | Vart kontaktformuläret skickas (faller tillbaka på en hårdkodad adress om tom)                             |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET`                       | Sanity-projekt                                                                                             |
-| `SANITY_API_READ_TOKEN`                                                              | Läs-token för Live Content API — skapas i [manage.sanity.io](https://manage.sanity.io) under API → Tokens |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Kortbetalning i kassan — utan dessa visas ett meddelande om att välja Swish istället. Se [Betalning](#betalning) för hur webhooken testas lokalt |
-| `UPLOADTHING_TOKEN`                                                                  | Bilduppladdning i adminpanelen                                                                            |
-| `NEXT_PUBLIC_SITE_URL`                                                               | Bas-URL för Stripe-redirects, lösenordsåterställningslänkar m.m.                                          |
+| `CONTACT_EMAIL_TO`                                                                   | Vart kontaktformuläret skickas (faller tillbaka på en hårdkodad adress om tom)                                                                                                                                                                              |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET`                       | Sanity-projekt                                                                                                                                                                                                                                              |
+| `SANITY_API_READ_TOKEN`                                                              | Läs-token för Live Content API — skapas i [manage.sanity.io](https://manage.sanity.io) under API → Tokens                                                                                                                                                   |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Kortbetalning i kassan — utan dessa visas ett meddelande om att välja Swish istället. Se [Betalning](#betalning) för hur webhooken testas lokalt                                                                                                            |
+| `UPLOADTHING_TOKEN`                                                                  | Bilduppladdning i adminpanelen                                                                                                                                                                                                                              |
+| `NEXT_PUBLIC_SITE_URL`                                                               | Bas-URL för Stripe-redirects, lösenordsåterställningslänkar m.m.                                                                                                                                                                                            |
 
 ### 2. Databas
 

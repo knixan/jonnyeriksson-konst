@@ -11,7 +11,9 @@ export async function updateShippingSettings(formData: FormData) {
   const rawThreshold = formData.get("freeShippingThresholdKr");
   const parsedThreshold = rawThreshold ? Number(rawThreshold) : null;
   const freeShippingThresholdOre =
-    parsedThreshold != null && Number.isFinite(parsedThreshold) && parsedThreshold >= 0
+    parsedThreshold != null &&
+    Number.isFinite(parsedThreshold) &&
+    parsedThreshold >= 0
       ? Math.round(parsedThreshold * 100)
       : null;
 

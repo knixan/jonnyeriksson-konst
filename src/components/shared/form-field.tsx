@@ -12,9 +12,10 @@ export function FormField({
   children: React.ReactNode;
 }) {
   const errorId = useId();
-  const field = isValidElement<{ "aria-invalid"?: boolean; "aria-describedby"?: string }>(
-    children,
-  )
+  const field = isValidElement<{
+    "aria-invalid"?: boolean;
+    "aria-describedby"?: string;
+  }>(children)
     ? cloneElement(children, {
         "aria-invalid": !!error,
         ...(error ? { "aria-describedby": errorId } : {}),

@@ -20,7 +20,10 @@ export const mailer =
  */
 export async function sendMailWithRetry(
   options: Parameters<NonNullable<typeof mailer>["sendMail"]>[0],
-  { retries = 2, logLabel = "mejl" }: { retries?: number; logLabel?: string } = {},
+  {
+    retries = 2,
+    logLabel = "mejl",
+  }: { retries?: number; logLabel?: string } = {},
 ) {
   if (!mailer) return false;
 

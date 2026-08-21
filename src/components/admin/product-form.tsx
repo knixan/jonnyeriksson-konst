@@ -114,7 +114,11 @@ export function ProductForm({
               {...register("name", { required: true })}
             />
             {errors.name ? (
-              <p id="product-name-error" role="alert" className="text-xs text-destructive">
+              <p
+                id="product-name-error"
+                role="alert"
+                className="text-xs text-destructive"
+              >
                 Ange ett namn
               </p>
             ) : null}
