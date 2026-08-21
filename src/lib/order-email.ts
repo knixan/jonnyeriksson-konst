@@ -1,6 +1,6 @@
 import type { Order, OrderItem } from "@/generated/prisma/client";
 import { formatPrice } from "@/lib/format";
-import { mailer } from "@/lib/mailer";
+import { mailer, sendMailWithRetry } from "@/lib/mailer";
 
 export async function sendOrderConfirmationEmail(
   order: Order & { items: OrderItem[] },
@@ -38,14 +38,13 @@ export async function sendOrderConfirmationEmail(
     .filter(Boolean)
     .join("\n");
 
-  try {
-    await mailer.sendMail({
+  await sendMailWithRetry(
+    {
       from: process.env.SMTP_USER,
       to: order.customerEmail,
       subject: `Orderbekräftelse ${order.orderNumber} – jonnyeriksson.art`,
       text,
-    });
-  } catch (error) {
-    console.error("Kunde inte skicka orderbekräftelse-mail:", error);
-  }
+    },
+    { logLabel: `orderbekräftelse (${order.orderNumber})` },
+  );
 }

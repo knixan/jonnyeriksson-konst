@@ -1,10 +1,25 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/require-session";
 import type { ProductFormValues } from "@/components/admin/product-form";
+
+// Slugen används rakt av i URL:er och revalidatePath(`/produkter/${slug}`) —
+// utan formatkontroll kan t.ex. ett "/" i slugen ge en felaktig revalidate-path.
+const productSchema = z.object({
+  name: z.string().min(1).max(200),
+  slug: z
+    .string()
+    .min(1)
+    .max(200)
+    .regex(
+      /^[a-z0-9]+(-[a-z0-9]+)*$/,
+      "Slugen får bara innehålla små bokstäver, siffror och bindestreck.",
+    ),
+});
 
 function normalizeVariants(values: ProductFormValues) {
   if (values.type === "ORIGINAL") {
@@ -25,8 +40,12 @@ function normalizeVariants(values: ProductFormValues) {
 export async function createProduct(values: ProductFormValues) {
   await requireSession();
 
-  if (!values.name || !values.slug) {
-    return { error: "Namn och slug krävs." };
+  const parsed = productSchema.safeParse({
+    name: values.name,
+    slug: values.slug,
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
   }
   if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
     return {
@@ -79,8 +98,12 @@ export async function updateProduct(
 ) {
   await requireSession();
 
-  if (!values.name || !values.slug) {
-    return { error: "Namn och slug krävs." };
+  const parsed = productSchema.safeParse({
+    name: values.name,
+    slug: values.slug,
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
   }
   if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
     return {

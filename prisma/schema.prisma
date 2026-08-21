@@ -67,6 +67,8 @@ model ProductImage {
   url       String
   alt       String?
   position  Int     @default(0)
+
+  @@index([productId])
 }
 
 model ProductVariant {
@@ -83,6 +85,7 @@ model ProductVariant {
   orderItems     OrderItem[]
 
   @@unique([productId, size, framed])
+  @@index([productId])
 }
 
 // Fraktklass kopplad till varianter, t.ex. "A4", "A3/A2", "Original (gratis)".
@@ -121,9 +124,15 @@ model Order {
   paymentStatus   PaymentStatus @default(PENDING)
   status          OrderStatus   @default(NEW)
   stripeSessionId String?       @unique
+  // Klientgenererad nyckel per kassaförsök — förhindrar att dubbelklick eller
+  // nätverksretries på "Genomför köp" skapar två ordrar/Stripe-sessioner för
+  // samma varukorg. Nullable för ordrar skapade innan fältet infördes.
+  idempotencyKey  String?       @unique
   notes           String?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
+
+  @@index([customerEmail])
 }
 
 model OrderItem {
@@ -137,6 +146,8 @@ model OrderItem {
   unitPriceOre Int
   quantity     Int             @default(1)
   lineTotalOre Int
+
+  @@index([orderId])
 }
 
 model User {

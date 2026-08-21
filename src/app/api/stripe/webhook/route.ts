@@ -4,6 +4,23 @@ import { sendOrderConfirmationEmail } from "@/lib/order-email";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 
+// Atomär "claim" — where: paymentStatus not PAID garanterar att bara ett av
+// flera samtidiga (t.ex. dubbelskickade) webhook-anrop för samma order
+// markerar den som betald och skickar orderbekräftelsen.
+async function markOrderPaid(orderId: string) {
+  const updated = await prisma.order.updateMany({
+    where: { id: orderId, paymentStatus: { not: "PAID" } },
+    data: { paymentStatus: "PAID" },
+  });
+  if (updated.count === 0) return;
+
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: { items: true },
+  });
+  if (order) await sendOrderConfirmationEmail(order);
+}
+
 export async function POST(req: NextRequest) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!stripe || !webhookSecret) {
@@ -33,18 +50,30 @@ export async function POST(req: NextRequest) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     const orderId = session.metadata?.orderId;
+    // Kortbetalningar (payment_method_types: ["card"]) är alltid "paid" direkt
+    // här, men vi kollar payment_status explicit ifall en fördröjd betalmetod
+    // någonsin aktiveras i Stripe-kontot — då väntar vi på async_payment_succeeded.
+    if (orderId && session.payment_status === "paid") {
+      await markOrderPaid(orderId);
+    }
+  }
+
+  if (event.type === "checkout.session.async_payment_succeeded") {
+    const session = event.data.object;
+    const orderId = session.metadata?.orderId;
     if (orderId) {
-      const order = await prisma.order.findUnique({
-        where: { id: orderId },
-        include: { items: true },
+      await markOrderPaid(orderId);
+    }
+  }
+
+  if (event.type === "checkout.session.async_payment_failed") {
+    const session = event.data.object;
+    const orderId = session.metadata?.orderId;
+    if (orderId) {
+      await prisma.order.updateMany({
+        where: { id: orderId, paymentStatus: { not: "PAID" } },
+        data: { paymentStatus: "CANCELLED" },
       });
-      if (order && order.paymentStatus !== "PAID") {
-        await prisma.order.update({
-          where: { id: orderId },
-          data: { paymentStatus: "PAID" },
-        });
-        await sendOrderConfirmationEmail(order);
-      }
     }
   }
 

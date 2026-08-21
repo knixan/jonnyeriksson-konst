@@ -5,9 +5,9 @@ import { z } from "zod";
 import { mailer } from "@/lib/mailer";
 
 const contactSchema = z.object({
-  name: z.string().min(1),
+  name: z.string().min(1).max(100),
   email: z.email(),
-  message: z.string().min(1),
+  message: z.string().min(1).max(5000),
 });
 /* valideringsschema för kontaktformuläret, med fält för namn, e-post och meddelande. 
 Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */

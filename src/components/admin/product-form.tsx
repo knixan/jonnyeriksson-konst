@@ -109,10 +109,14 @@ export function ProductForm({
             <Label htmlFor="product-name">Namn</Label>
             <Input
               id="product-name"
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? "product-name-error" : undefined}
               {...register("name", { required: true })}
             />
             {errors.name ? (
-              <p className="text-xs text-destructive">Ange ett namn</p>
+              <p id="product-name-error" role="alert" className="text-xs text-destructive">
+                Ange ett namn
+              </p>
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">

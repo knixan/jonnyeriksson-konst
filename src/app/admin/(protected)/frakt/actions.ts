@@ -8,21 +8,17 @@ import { requireSession } from "@/lib/require-session";
 export async function updateShippingSettings(formData: FormData) {
   await requireSession();
 
-  const freeShippingThresholdKr = formData.get("freeShippingThresholdKr");
+  const rawThreshold = formData.get("freeShippingThresholdKr");
+  const parsedThreshold = rawThreshold ? Number(rawThreshold) : null;
+  const freeShippingThresholdOre =
+    parsedThreshold != null && Number.isFinite(parsedThreshold) && parsedThreshold >= 0
+      ? Math.round(parsedThreshold * 100)
+      : null;
 
   await prisma.shippingSettings.upsert({
     where: { id: 1 },
-    update: {
-      freeShippingThresholdOre: freeShippingThresholdKr
-        ? Math.round(Number(freeShippingThresholdKr) * 100)
-        : null,
-    },
-    create: {
-      id: 1,
-      freeShippingThresholdOre: freeShippingThresholdKr
-        ? Math.round(Number(freeShippingThresholdKr) * 100)
-        : null,
-    },
+    update: { freeShippingThresholdOre },
+    create: { id: 1, freeShippingThresholdOre },
   });
 
   revalidatePath("/admin/frakt");
@@ -31,9 +27,11 @@ export async function updateShippingSettings(formData: FormData) {
 export async function createShippingRate(formData: FormData) {
   await requireSession();
 
-  const name = String(formData.get("name") ?? "").trim();
+  const name = String(formData.get("name") ?? "")
+    .trim()
+    .slice(0, 100);
   const priceKr = Number(formData.get("priceKr"));
-  if (!name || Number.isNaN(priceKr)) return;
+  if (!name || !Number.isFinite(priceKr) || priceKr < 0) return;
 
   const last = await prisma.shippingRate.findFirst({
     orderBy: { sortOrder: "desc" },
@@ -53,9 +51,11 @@ export async function createShippingRate(formData: FormData) {
 export async function updateShippingRate(rateId: string, formData: FormData) {
   await requireSession();
 
-  const name = String(formData.get("name") ?? "").trim();
+  const name = String(formData.get("name") ?? "")
+    .trim()
+    .slice(0, 100);
   const priceKr = Number(formData.get("priceKr"));
-  if (!name || Number.isNaN(priceKr)) return;
+  if (!name || !Number.isFinite(priceKr) || priceKr < 0) return;
 
   await prisma.shippingRate.update({
     where: { id: rateId },

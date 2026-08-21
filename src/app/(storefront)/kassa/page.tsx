@@ -40,6 +40,9 @@ export default function CheckoutPage() {
   const { items, subtotalOre } = useCart();
   const [submitting, setSubmitting] = useState(false);
   const [shippingOre, setShippingOre] = useState<number | null>(null);
+  // Stabil per kassaförsök — skickas med varje anrop så dubbelklick eller en
+  // nätverksretry av samma inskickning inte skapar dubbla ordrar/betalningar.
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
 
   const {
     register,
@@ -81,6 +84,7 @@ export default function CheckoutPage() {
     try {
       const result = await createOrder({
         ...values,
+        idempotencyKey,
         items: items.map((item) => ({
           variantId: item.variantId,
           quantity: item.quantity,

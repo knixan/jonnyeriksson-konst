@@ -16,7 +16,9 @@ function slugify(value: string) {
 
 export async function createCategory(formData: FormData) {
   await requireSession();
-  const name = String(formData.get("name") ?? "").trim();
+  const name = String(formData.get("name") ?? "")
+    .trim()
+    .slice(0, 100);
   if (!name) return;
 
   await prisma.category.create({ data: { name, slug: slugify(name) } });

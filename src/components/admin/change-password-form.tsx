@@ -72,13 +72,20 @@ export function ChangePasswordForm() {
           type="password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
+          aria-invalid={!!error}
           required
           minLength={8}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
       {success ? (
-        <p className="text-sm text-primary">Lösenordet är uppdaterat.</p>
+        <p role="status" className="text-sm text-primary">
+          Lösenordet är uppdaterat.
+        </p>
       ) : null}
       <Button type="submit" variant="cta" disabled={submitting}>
         {submitting ? "Sparar…" : "Byt lösenord"}

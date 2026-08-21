@@ -6,16 +6,26 @@ import { z } from "zod";
 import { variantLabel } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
-/* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort. 
+/* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort.
 Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
 const checkoutSchema = z.object({
-  name: z.string().min(1),
+  name: z.string().min(1).max(100),
   email: z.email(),
-  phone: z.string().min(1),
-  addressLine1: z.string().min(1),
-  addressLine2: z.string().optional(),
-  postalCode: z.string().min(1),
-  city: z.string().min(1),
+  phone: z
+    .string()
+    .min(1)
+    .max(20)
+    .regex(/^[0-9+\-\s()]+$/, "Ogiltigt telefonnummer"),
+  addressLine1: z.string().min(1).max(200),
+  addressLine2: z.string().max(200).optional(),
+  postalCode: z
+    .string()
+    .regex(/^\d{3}\s?\d{2}$/, "Ogiltigt postnummer"),
+  city: z.string().min(1).max(100),
+  // Genereras en gång per kassaförsök på klienten (crypto.randomUUID()) och
+  // skickas med varje anrop av createOrder — förhindrar att dubbelklick eller
+  // en nätverksretry på samma formulärinskickning skapar dubbla ordrar/Stripe-sessioner.
+  idempotencyKey: z.uuid(),
   items: z
     .array(
       z.object({
@@ -101,6 +111,33 @@ export async function createOrder(
     };
   }
 
+  // Samma idempotencyKey har redan skapat en order (dubbelklick/nätverksretry
+  // av samma formulärinskickning) — skicka kunden till den befintliga
+  // Stripe-sessionen istället för att skapa en ny order.
+  const existingOrder = await prisma.order.findUnique({
+    where: { idempotencyKey: data.idempotencyKey },
+  });
+  if (existingOrder) {
+    let existingSessionUrl: string | null = null;
+    if (existingOrder.stripeSessionId) {
+      try {
+        const existingSession = await stripe.checkout.sessions.retrieve(
+          existingOrder.stripeSessionId,
+        );
+        existingSessionUrl = existingSession.url;
+      } catch {
+        existingSessionUrl = null;
+      }
+    }
+    if (existingSessionUrl) {
+      redirect(existingSessionUrl);
+    }
+    return {
+      error:
+        "Den här beställningen behandlas redan eller har gått ut. Ladda om sidan och försök igen.",
+    };
+  }
+
   const variantIds = data.items.map((item) => item.variantId);
   const variants = await prisma.productVariant.findMany({
     where: { id: { in: variantIds } },
@@ -146,63 +183,83 @@ export async function createOrder(
     )
     .map((item) => item.variantId);
 
-  const order = await prisma.$transaction(async (tx) => {
-    const createdOrder = await tx.order.create({
-      data: {
-        orderNumber,
-        customerName: data.name,
-        customerEmail: data.email,
-        customerPhone: data.phone,
-        addressLine1: data.addressLine1,
-        addressLine2: data.addressLine2 || null,
-        postalCode: data.postalCode,
-        city: data.city,
-        subtotalOre,
-        shippingOre,
-        totalOre,
-        paymentMethod: "STRIPE",
-        items: { create: items },
-      },
-    });
+  let order;
+  try {
+    order = await prisma.$transaction(async (tx) => {
+      if (originalVariantIds.length > 0) {
+        // Atomär "claim" — where: inStock true garanterar att bara en av
+        // flera samtidiga köp av samma original kan lyckas. Om färre rader
+        // träffas än förväntat har någon annan redan hunnit köpa verket.
+        const claimed = await tx.productVariant.updateMany({
+          where: { id: { in: originalVariantIds }, inStock: true },
+          data: { inStock: false },
+        });
+        if (claimed.count !== originalVariantIds.length) {
+          throw new Error("SOLD_OUT");
+        }
+      }
 
-    if (originalVariantIds.length > 0) {
-      await tx.productVariant.updateMany({
-        where: { id: { in: originalVariantIds } },
-        data: { inStock: false },
+      return tx.order.create({
+        data: {
+          orderNumber,
+          idempotencyKey: data.idempotencyKey,
+          customerName: data.name,
+          customerEmail: data.email,
+          customerPhone: data.phone,
+          addressLine1: data.addressLine1,
+          addressLine2: data.addressLine2 || null,
+          postalCode: data.postalCode,
+          city: data.city,
+          subtotalOre,
+          shippingOre,
+          totalOre,
+          paymentMethod: "STRIPE",
+          items: { create: items },
+        },
       });
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "SOLD_OUT") {
+      return {
+        error:
+          "Tyvärr hann ett av originalverken i din varukorg säljas till någon annan. Uppdatera varukorgen och försök igen.",
+      };
     }
-
-    return createdOrder;
-  });
+    throw error;
+  }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    customer_email: data.email,
-    line_items: items.map((item) => ({
-      quantity: item.quantity,
-      price_data: {
-        currency: "sek",
-        unit_amount: item.unitPriceOre,
-        product_data: { name: `${item.productName} – ${item.variantLabel}` },
-      },
-    })),
-    shipping_options: shippingOre
-      ? [
-          {
-            shipping_rate_data: {
-              type: "fixed_amount",
-              fixed_amount: { amount: shippingOre, currency: "sek" },
-              display_name: "Frakt",
+  const session = await stripe.checkout.sessions.create(
+    {
+      mode: "payment",
+      payment_method_types: ["card"],
+      customer_email: data.email,
+      line_items: items.map((item) => ({
+        quantity: item.quantity,
+        price_data: {
+          currency: "sek",
+          unit_amount: item.unitPriceOre,
+          product_data: { name: `${item.productName} – ${item.variantLabel}` },
+        },
+      })),
+      shipping_options: shippingOre
+        ? [
+            {
+              shipping_rate_data: {
+                type: "fixed_amount",
+                fixed_amount: { amount: shippingOre, currency: "sek" },
+                display_name: "Frakt",
+              },
             },
-          },
-        ]
-      : undefined,
-    success_url: `${siteUrl}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${siteUrl}/kassa`,
-    metadata: { orderId: order.id },
-  });
+          ]
+        : undefined,
+      success_url: `${siteUrl}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/kassa`,
+      metadata: { orderId: order.id },
+    },
+    { idempotencyKey: data.idempotencyKey },
+  );
 
   await prisma.order.update({
     where: { id: order.id },

@@ -63,11 +63,16 @@ export function ResetPasswordForm({ token }: { token?: string }) {
           type="password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
+          aria-invalid={!!error}
           required
           minLength={8}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
       <Button type="submit" variant="cta" disabled={submitting}>
         {submitting ? "Sparar…" : "Spara nytt lösenord"}
       </Button>
