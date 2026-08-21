@@ -21,7 +21,14 @@ export async function createCategory(formData: FormData) {
     .slice(0, 100);
   if (!name) return;
 
-  await prisma.category.create({ data: { name, slug: slugify(name) } });
+  const nameEnRaw = String(formData.get("nameEn") ?? "")
+    .trim()
+    .slice(0, 100);
+  const nameEn = nameEnRaw || null;
+
+  await prisma.category.create({
+    data: { name, nameEn, slug: slugify(name) },
+  });
   revalidatePath("/admin/kategorier");
   revalidatePath("/produkter");
 }

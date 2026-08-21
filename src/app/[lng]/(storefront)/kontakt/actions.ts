@@ -2,14 +2,17 @@
 
 import { z } from "zod";
 
+import { getT } from "@/i18n/server";
+import { languages } from "@/i18n/settings";
 import { mailer } from "@/lib/mailer";
 
 const contactSchema = z.object({
+  lng: z.enum(languages),
   name: z.string().min(1).max(100),
   email: z.email(),
   message: z.string().min(1).max(5000),
 });
-/* valideringsschema för kontaktformuläret, med fält för namn, e-post och meddelande. 
+/* valideringsschema för kontaktformuläret, med fält för namn, e-post och meddelande.
 Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
 export type ContactInput = z.infer<typeof contactSchema>;
 
@@ -20,19 +23,20 @@ export async function sendContactMessage(
 ): Promise<ActionResult> {
   const parsed = contactSchema.safeParse(input);
   if (!parsed.success) {
-    return { error: "Fyll i namn, e-post och ett meddelande." };
+    const t = await getT(input.lng ?? "sv", "contact");
+    return { error: t("errors.fillRequired") };
   }
-  const { name, email, message } = parsed.data;
+  const { name, email, message, lng } = parsed.data;
+  const t = await getT(lng, "contact");
 
   if (!mailer) {
-    return {
-      error:
-        "Kontaktformuläret är inte konfigurerat ännu. Ring eller maila istället.",
-    };
+    return { error: t("errors.notConfigured") };
   }
 
   const to = process.env.CONTACT_EMAIL_TO || "jonnyeriksson@hotmail.com";
 
+  // Går alltid till sajtägaren på svenska, oavsett vilket språk kunden valt
+  // på sidan — mottagaren läser svenska, inte avsändaren.
   try {
     await mailer.sendMail({
       from: process.env.SMTP_USER,
@@ -43,7 +47,7 @@ export async function sendContactMessage(
     });
   } catch (error) {
     console.error("Kunde inte skicka kontaktformulär-mail:", error);
-    return { error: "Kunde inte skicka meddelandet. Försök igen senare." };
+    return { error: t("errors.sendFailed") };
   }
 
   return { success: true };

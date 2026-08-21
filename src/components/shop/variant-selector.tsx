@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { useCart } from "@/components/cart/cart-context";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/i18n/client";
 import { formatPrice, variantLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +16,10 @@ type Variant = {
   priceOre: number;
   inStock: boolean;
 };
-/* det här return statement är för att rendera en variantväljare som användaren kan använda 
-för att välja en variant av en produkt. Den visar en lista med knappar för varje variant, 
-där användaren kan klicka på en knapp för att välja den varianten. När användaren klickar på 
-"Lägg i varukorg"-knappen, läggs den valda varianten till i kundvagnen och ett meddelande 
+/* det här return statement är för att rendera en variantväljare som användaren kan använda
+för att välja en variant av en produkt. Den visar en lista med knappar för varje variant,
+där användaren kan klicka på en knapp för att välja den varianten. När användaren klickar på
+"Lägg i varukorg"-knappen, läggs den valda varianten till i kundvagnen och ett meddelande
 visas som bekräftar att produkten har lagts till. */
 export function VariantSelector({
   productSlug,
@@ -31,17 +32,14 @@ export function VariantSelector({
   imageUrl?: string;
   variants: Variant[];
 }) {
+  const { t } = useTranslation("shop");
   const { addItem } = useCart();
   const firstAvailable = variants.find((v) => v.inStock) ?? variants[0];
   const [selectedId, setSelectedId] = useState(firstAvailable?.id);
   const selected = variants.find((v) => v.id === selectedId);
 
   if (!variants.length) {
-    return (
-      <p className="text-muted-foreground">
-        Inga varianter tillgängliga just nu.
-      </p>
-    );
+    return <p className="text-muted-foreground">{t("noVariantsAvailable")}</p>;
   }
 
   return (
@@ -62,7 +60,7 @@ export function VariantSelector({
           >
             <span>
               {variantLabel(variant.size, variant.framed)}
-              {!variant.inStock ? " (Slutsåld)" : ""}
+              {!variant.inStock ? ` ${t("soldOut")}` : ""}
             </span>
             <span>{formatPrice(variant.priceOre)}</span>
           </button>
@@ -82,10 +80,10 @@ export function VariantSelector({
             priceOre: selected.priceOre,
             imageUrl,
           });
-          toast.success(`${productName} tillagd i varukorgen`);
+          toast.success(t("addedToCart", { name: productName }));
         }}
       >
-        Lägg i varukorg
+        {t("addToCart")}
       </Button>
     </div>
   );

@@ -1,0 +1,20 @@
+{
+  "latestArtwork": "Senaste konstverk",
+  "viewAll": "Visa alla",
+  "hero": {
+    "eyebrow": "Platser · Föremål · Fantasi",
+    "heading": "Känslan framför det exakta",
+    "subheading": "Jag inspireras av platser, föremål och fantasi. När jag målar försöker jag fånga känslan och stämningen i mitt motiv, snarare än att återge det exakt som det ser ut.",
+    "cta": "Upptäck konstverken"
+  },
+  "features": {
+    "places": "Inspirerad av platser",
+    "objects": "Föremål med karaktär",
+    "imagination": "Fantasi utan gränser",
+    "selfTaught": "Självlärd konstnär"
+  },
+  "about": {
+    "heading": "Om konstnären",
+    "body": "Min konst sträcker sig från lekfulla, färgstarka motiv skapade för de allra minsta till mer livfulla verk med en modern känsla. Jag hämtar inspiration från platser, föremål och ögonblick som väcker känslor eller lämnar ett bestående intryck hos mig."
+  }
+}

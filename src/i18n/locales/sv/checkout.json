@@ -1,0 +1,41 @@
+{
+  "title": "Kassa",
+  "name": "Namn",
+  "nameRequired": "Ange namn",
+  "email": "E-post",
+  "emailInvalid": "Ange en giltig e-postadress",
+  "phone": "Telefon",
+  "phoneRequired": "Ange telefonnummer",
+  "postalCode": "Postnummer",
+  "postalCodeRequired": "Ange postnummer",
+  "address": "Adress",
+  "addressRequired": "Ange adress",
+  "addressLine2": "Adress, rad 2 (valfritt)",
+  "city": "Ort",
+  "cityRequired": "Ange ort",
+  "paymentNotice": "Betalning sker säkert via kort (Stripe) i nästa steg.",
+  "submit": "Genomför köp",
+  "submitting": "Skickar order…",
+  "genericError": "Något gick fel. Försök igen.",
+  "orderSummary": "Din order",
+  "shipping": "Frakt",
+  "freeShipping": "Fri frakt",
+  "calculatingShipping": "Beräknar…",
+  "total": "Totalt",
+  "emptyCartTitle": "Din varukorg är tom",
+  "viewArtwork": "Se konstverk",
+  "confirmation": {
+    "title": "Tack för din beställning!",
+    "orderNumber": "Ordernummer: {{orderNumber}}",
+    "paid": "Din betalning är bekräftad.",
+    "pending": "Vi bekräftar din betalning inom kort."
+  },
+  "errors": {
+    "formHasErrors": "Formuläret innehåller fel. Kontrollera dina uppgifter.",
+    "paymentNotConfigured": "Betalning är inte konfigurerad ännu. Försök igen senare.",
+    "orderProcessing": "Den här beställningen behandlas redan eller har gått ut. Ladda om sidan och försök igen.",
+    "itemsUnavailable": "Ett eller flera konstverk i varukorgen är inte längre tillgängliga.",
+    "soldOutDuringCheckout": "Tyvärr hann ett av originalverken i din varukorg säljas till någon annan. Uppdatera varukorgen och försök igen.",
+    "stripeStartFailed": "Kunde inte starta Stripe-betalningen. Försök igen."
+  }
+}

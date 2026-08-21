@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "originals": "Original paintings",
+    "prints": "Prints",
+    "about": "About the artist",
+    "contact": "Contact"
+  },
+  "aria": {
+    "cart": "Cart",
+    "search": "Search",
+    "closeSearch": "Close search",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "credit": "Code and design by Josefine Eriksson"
+  },
+  "language": {
+    "sv": "Svenska",
+    "en": "English"
+  }
+}

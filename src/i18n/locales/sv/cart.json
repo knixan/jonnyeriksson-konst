@@ -1,0 +1,11 @@
+{
+  "title": "Varukorg",
+  "empty": "Din varukorg är tom",
+  "viewArtwork": "Se konstverk",
+  "remove": "Ta bort",
+  "decrease": "Minska antal",
+  "increase": "Öka antal",
+  "subtotal": "Delsumma",
+  "shippingCalculatedAtCheckout": "Frakt beräknas i kassan.",
+  "toCheckout": "Till kassan"
+}

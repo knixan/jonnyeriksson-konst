@@ -1,0 +1,41 @@
+{
+  "title": "Checkout",
+  "name": "Name",
+  "nameRequired": "Enter your name",
+  "email": "Email",
+  "emailInvalid": "Enter a valid email address",
+  "phone": "Phone",
+  "phoneRequired": "Enter your phone number",
+  "postalCode": "Postal code",
+  "postalCodeRequired": "Enter your postal code",
+  "address": "Address",
+  "addressRequired": "Enter your address",
+  "addressLine2": "Address, line 2 (optional)",
+  "city": "City",
+  "cityRequired": "Enter your city",
+  "paymentNotice": "Payment is handled securely by card (Stripe) in the next step.",
+  "submit": "Complete purchase",
+  "submitting": "Sending order…",
+  "genericError": "Something went wrong. Please try again.",
+  "orderSummary": "Your order",
+  "shipping": "Shipping",
+  "freeShipping": "Free shipping",
+  "calculatingShipping": "Calculating…",
+  "total": "Total",
+  "emptyCartTitle": "Your cart is empty",
+  "viewArtwork": "See artwork",
+  "confirmation": {
+    "title": "Thank you for your order!",
+    "orderNumber": "Order number: {{orderNumber}}",
+    "paid": "Your payment is confirmed.",
+    "pending": "We'll confirm your payment shortly."
+  },
+  "errors": {
+    "formHasErrors": "The form contains errors. Please check your details.",
+    "paymentNotConfigured": "Payment isn't configured yet. Please try again later.",
+    "orderProcessing": "This order is already being processed or has expired. Reload the page and try again.",
+    "itemsUnavailable": "One or more artworks in your cart are no longer available.",
+    "soldOutDuringCheckout": "Unfortunately, one of the original artworks in your cart was just sold to someone else. Refresh your cart and try again.",
+    "stripeStartFailed": "Couldn't start the Stripe payment. Please try again."
+  }
+}

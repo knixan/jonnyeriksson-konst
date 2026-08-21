@@ -8,14 +8,16 @@ och bakgrundsfärg. Den första bilden prioriteras för snabbare laddning.*/
 export function ProductGallery({
   images,
   alt,
+  t,
 }: {
   images: { url: string; alt: string | null }[];
   alt: string;
+  t: (key: string) => string;
 }) {
   if (!images.length) {
     return (
       <div className="flex aspect-4/5 items-center justify-center rounded-lg bg-card text-sm text-muted-foreground">
-        Ingen bild ännu
+        {t("noImageYet")}
       </div>
     );
   }

@@ -1,0 +1,11 @@
+{
+  "title": "Cart",
+  "empty": "Your cart is empty",
+  "viewArtwork": "See artwork",
+  "remove": "Remove",
+  "decrease": "Decrease quantity",
+  "increase": "Increase quantity",
+  "subtotal": "Subtotal",
+  "shippingCalculatedAtCheckout": "Shipping is calculated at checkout.",
+  "toCheckout": "Go to checkout"
+}

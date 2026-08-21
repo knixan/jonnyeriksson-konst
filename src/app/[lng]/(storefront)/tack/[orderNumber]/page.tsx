@@ -1,19 +1,27 @@
 import { notFound } from "next/navigation";
 
 import { ClearCartOnMount } from "@/components/cart/clear-cart-on-mount";
+import { getT } from "@/i18n/server";
+import { resolveLng } from "@/i18n/settings";
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
-/* komponent för orderbekräftelse-sidan, som visar en tack-sida med ordernummer, lista över beställda produkter, 
-fraktkostnad och totalpris. Använder prisma för att hämta orderdata baserat på ordernummer-parametern. 
+/* komponent för orderbekräftelse-sidan, som visar en tack-sida med ordernummer, lista över beställda produkter,
+fraktkostnad och totalpris. Använder prisma för att hämta orderdata baserat på ordernummer-parametern.
 Om ordern inte hittas visas en 404-sida. */
-export default async function OrderConfirmationPage(
-  props: PageProps<"/tack/[orderNumber]">,
-) {
-  const { orderNumber } = await props.params;
-  const order = await prisma.order.findUnique({
-    where: { orderNumber },
-    include: { items: true },
-  });
+export default async function OrderConfirmationPage({
+  params,
+}: {
+  params: Promise<{ lng: string; orderNumber: string }>;
+}) {
+  const { lng: rawLng, orderNumber } = await params;
+  const lng = resolveLng(rawLng);
+  const [order, t] = await Promise.all([
+    prisma.order.findUnique({
+      where: { orderNumber },
+      include: { items: true },
+    }),
+    getT(lng, "checkout"),
+  ]);
 
   if (!order) {
     notFound();
@@ -22,9 +30,9 @@ export default async function OrderConfirmationPage(
   return (
     <div className="mx-auto max-w-2xl px-6 py-16">
       <ClearCartOnMount />
-      <h1 className="text-4xl text-foreground">Tack för din beställning!</h1>
+      <h1 className="text-4xl text-foreground">{t("confirmation.title")}</h1>
       <p className="mt-2 text-muted-foreground">
-        Ordernummer: {order.orderNumber}
+        {t("confirmation.orderNumber", { orderNumber: order.orderNumber })}
       </p>
 
       <div className="mt-8 flex flex-col gap-2">
@@ -42,11 +50,11 @@ export default async function OrderConfirmationPage(
           </div>
         ))}
         <div className="mt-2 flex justify-between text-sm text-muted-foreground">
-          <span>Frakt</span>
+          <span>{t("shipping")}</span>
           <span>{formatPrice(order.shippingOre)}</span>
         </div>
         <div className="mt-1 flex justify-between text-lg">
-          <span className="text-primary">Totalt</span>
+          <span className="text-primary">{t("total")}</span>
           <span className="text-foreground">{formatPrice(order.totalOre)}</span>
         </div>
       </div>
@@ -54,8 +62,8 @@ export default async function OrderConfirmationPage(
       <div className="mt-8 rounded-md bg-secondary px-6 py-5 text-secondary-foreground">
         <p className="text-sm">
           {order.paymentStatus === "PAID"
-            ? "Din betalning är bekräftad."
-            : "Vi bekräftar din betalning inom kort."}
+            ? t("confirmation.paid")
+            : t("confirmation.pending")}
         </p>
       </div>
     </div>

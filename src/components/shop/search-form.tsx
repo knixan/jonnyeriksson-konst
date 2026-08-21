@@ -5,23 +5,28 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
-/* det här return statement är för att rendera ett sökformulär som användaren kan 
-använda för att söka efter konstverk. Formuläret innehåller en sökikon och ett 
-textfält där användaren kan skriva in sin sökfråga. När formuläret skickas, 
+import { useTranslation } from "@/i18n/client";
+import type { Language } from "@/i18n/settings";
+/* det här return statement är för att rendera ett sökformulär som användaren kan
+använda för att söka efter konstverk. Formuläret innehåller en sökikon och ett
+textfält där användaren kan skriva in sin sökfråga. När formuläret skickas,
 navigerar det till produktsidan med de angivna sökparametrarna.*/
 export function SearchForm({
+  lng,
   initialValue = "",
   redirectParams,
   className,
   autoFocus,
   onSubmit,
 }: {
+  lng: Language;
   initialValue?: string;
   redirectParams?: Record<string, string | undefined>;
   className?: string;
   autoFocus?: boolean;
   onSubmit?: () => void;
 }) {
+  const { t } = useTranslation("shop");
   const router = useRouter();
   const [query, setQuery] = useState(initialValue);
 
@@ -36,7 +41,7 @@ export function SearchForm({
       params.set("sok", trimmed);
     }
     const queryString = params.toString();
-    router.push(`/produkter${queryString ? `?${queryString}` : ""}`);
+    router.push(`/${lng}/produkter${queryString ? `?${queryString}` : ""}`);
     onSubmit?.();
   };
 
@@ -55,8 +60,8 @@ export function SearchForm({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Sök konstverk..."
-          aria-label="Sök konstverk"
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchAriaLabel")}
           autoFocus={autoFocus}
           className="h-auto border-0 bg-transparent p-0 focus-visible:ring-0"
         />

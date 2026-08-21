@@ -11,6 +11,7 @@ import type { ProductFormValues } from "@/components/admin/product-form";
 // utan formatkontroll kan t.ex. ett "/" i slugen ge en felaktig revalidate-path.
 const productSchema = z.object({
   name: z.string().min(1).max(200),
+  nameEn: z.string().max(200).optional(),
   slug: z
     .string()
     .min(1)
@@ -19,7 +20,12 @@ const productSchema = z.object({
       /^[a-z0-9]+(-[a-z0-9]+)*$/,
       "Slugen får bara innehålla små bokstäver, siffror och bindestreck.",
     ),
+  descriptionEn: z.string().max(5000).optional(),
 });
+
+function emptyToNull(value: string) {
+  return value.trim() ? value : null;
+}
 
 function normalizeVariants(values: ProductFormValues) {
   if (values.type === "ORIGINAL") {
@@ -42,7 +48,9 @@ export async function createProduct(values: ProductFormValues) {
 
   const parsed = productSchema.safeParse({
     name: values.name,
+    nameEn: values.nameEn,
     slug: values.slug,
+    descriptionEn: values.descriptionEn,
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
@@ -58,8 +66,10 @@ export async function createProduct(values: ProductFormValues) {
     await prisma.product.create({
       data: {
         name: values.name,
+        nameEn: emptyToNull(values.nameEn),
         slug: values.slug,
         description: values.description,
+        descriptionEn: emptyToNull(values.descriptionEn),
         type: values.type,
         status: values.status,
         categories: { connect: values.categoryIds.map((id) => ({ id })) },
@@ -100,7 +110,9 @@ export async function updateProduct(
 
   const parsed = productSchema.safeParse({
     name: values.name,
+    nameEn: values.nameEn,
     slug: values.slug,
+    descriptionEn: values.descriptionEn,
   });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
@@ -118,8 +130,10 @@ export async function updateProduct(
         where: { id: productId },
         data: {
           name: values.name,
+          nameEn: emptyToNull(values.nameEn),
           slug: values.slug,
           description: values.description,
+          descriptionEn: emptyToNull(values.descriptionEn),
           type: values.type,
           status: values.status,
           categories: { set: values.categoryIds.map((id) => ({ id })) },

@@ -18,8 +18,10 @@ export default async function NewProductPage() {
         submitLabel="Skapa produkt"
         defaultValues={{
           name: "",
+          nameEn: "",
           slug: "",
           description: "",
+          descriptionEn: "",
           type: "PRINT",
           status: "DRAFT",
           categoryIds: [],

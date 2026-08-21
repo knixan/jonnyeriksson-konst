@@ -1,0 +1,16 @@
+{
+  "title": "Konstverk",
+  "titleOriginals": "Originalmålningar",
+  "titlePrints": "Prints",
+  "searchResultsFor": "Sökresultat för \"{{query}}\"",
+  "searchPlaceholder": "Sök konstverk...",
+  "searchAriaLabel": "Sök konstverk",
+  "categoryAll": "Alla",
+  "noImageYet": "Ingen bild ännu",
+  "noProductsFound": "Inga konstverk hittades.",
+  "fromPrice": "Från {{price}}",
+  "soldOut": "(Slutsåld)",
+  "noVariantsAvailable": "Inga varianter tillgängliga just nu.",
+  "addToCart": "Lägg i varukorg",
+  "addedToCart": "{{name}} tillagd i varukorgen"
+}

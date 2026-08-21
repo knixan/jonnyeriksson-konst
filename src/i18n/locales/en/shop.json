@@ -1,0 +1,16 @@
+{
+  "title": "Artwork",
+  "titleOriginals": "Original paintings",
+  "titlePrints": "Prints",
+  "searchResultsFor": "Search results for \"{{query}}\"",
+  "searchPlaceholder": "Search artwork...",
+  "searchAriaLabel": "Search artwork",
+  "categoryAll": "All",
+  "noImageYet": "No image yet",
+  "noProductsFound": "No artwork found.",
+  "fromPrice": "From {{price}}",
+  "soldOut": "(Sold out)",
+  "noVariantsAvailable": "No options available right now.",
+  "addToCart": "Add to cart",
+  "addedToCart": "{{name}} added to cart"
+}

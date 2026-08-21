@@ -20,7 +20,9 @@ export function getActiveProducts(
       OR: search
         ? [
             { name: { contains: search, mode: "insensitive" } },
+            { nameEn: { contains: search, mode: "insensitive" } },
             { description: { contains: search, mode: "insensitive" } },
+            { descriptionEn: { contains: search, mode: "insensitive" } },
           ]
         : undefined,
     },

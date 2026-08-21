@@ -6,16 +6,18 @@ export const SITE_SETTINGS_QUERY = defineQuery(
   `*[_id == "siteSettings"][0]{ hero, about, contact, footer, announcement }`,
 );
 
+type Locale<T> = { sv?: T; en?: T };
+
 export type SiteSettings = {
   hero?: {
-    eyebrow?: string;
-    heading?: string;
-    subheading?: string;
+    eyebrow?: Locale<string>;
+    heading?: Locale<string>;
+    subheading?: Locale<string>;
     image?: SanityImageSource;
   };
   about?: {
-    heading?: string;
-    body?: PortableTextBlock[];
+    heading?: Locale<string>;
+    body?: Locale<PortableTextBlock[]>;
     image?: SanityImageSource;
   };
   contact?: {
@@ -27,10 +29,10 @@ export type SiteSettings = {
     location?: string;
   };
   footer?: {
-    text?: string;
+    text?: Locale<string>;
   };
   announcement?: {
     enabled?: boolean;
-    text?: string;
+    text?: Locale<string>;
   };
 };

@@ -28,8 +28,10 @@ import { Textarea } from "@/components/ui/textarea";
 
 export type ProductFormValues = {
   name: string;
+  nameEn: string;
   slug: string;
   description: string;
+  descriptionEn: string;
   type: "ORIGINAL" | "PRINT";
   status: "DRAFT" | "ACTIVE";
   categoryIds: string[];
@@ -124,6 +126,15 @@ export function ProductForm({
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
+            <Label htmlFor="product-name-en">
+              Namn (engelska, valfritt)
+            </Label>
+            <Input id="product-name-en" {...register("nameEn")} />
+            <p className="text-xs text-muted-foreground">
+              Visar det svenska namnet på engelska sidor om tomt.
+            </p>
+          </div>
+          <div className="flex flex-col gap-1.5">
             <Label htmlFor="product-slug">Slug (URL)</Label>
             <Input
               id="product-slug"
@@ -207,6 +218,19 @@ export function ProductForm({
               rows={4}
               {...register("description")}
             />
+          </div>
+          <div className="flex flex-col gap-1.5 sm:col-span-2">
+            <Label htmlFor="product-description-en">
+              Beskrivning (engelska, valfritt)
+            </Label>
+            <Textarea
+              id="product-description-en"
+              rows={4}
+              {...register("descriptionEn")}
+            />
+            <p className="text-xs text-muted-foreground">
+              Visar den svenska beskrivningen på engelska sidor om tom.
+            </p>
           </div>
         </div>
 

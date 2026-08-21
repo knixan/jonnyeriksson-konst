@@ -3,12 +3,15 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { getT } from "@/i18n/server";
+import { languages } from "@/i18n/settings";
 import { variantLabel } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 /* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort.
 Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
 const checkoutSchema = z.object({
+  lng: z.enum(languages),
   name: z.string().min(1).max(100),
   email: z.email(),
   phone: z
@@ -99,14 +102,14 @@ export async function createOrder(
 ): Promise<ActionResult | void> {
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) {
-    return { error: "Formuläret innehåller fel. Kontrollera dina uppgifter." };
+    const t = await getT(input.lng ?? "sv", "checkout");
+    return { error: t("errors.formHasErrors") };
   }
   const data = parsed.data;
+  const t = await getT(data.lng, "checkout");
 
   if (!stripe) {
-    return {
-      error: "Betalning är inte konfigurerad ännu. Försök igen senare.",
-    };
+    return { error: t("errors.paymentNotConfigured") };
   }
 
   // Samma idempotencyKey har redan skapat en order (dubbelklick/nätverksretry
@@ -130,10 +133,7 @@ export async function createOrder(
     if (existingSessionUrl) {
       redirect(existingSessionUrl);
     }
-    return {
-      error:
-        "Den här beställningen behandlas redan eller har gått ut. Ladda om sidan och försök igen.",
-    };
+    return { error: t("errors.orderProcessing") };
   }
 
   const variantIds = data.items.map((item) => item.variantId);
@@ -156,10 +156,7 @@ export async function createOrder(
   });
 
   if (lineItems.some((item) => item === null) || lineItems.length === 0) {
-    return {
-      error:
-        "Ett eller flera konstverk i varukorgen är inte längre tillgängliga.",
-    };
+    return { error: t("errors.itemsUnavailable") };
   }
   const items = lineItems as NonNullable<(typeof lineItems)[number]>[];
 
@@ -218,10 +215,7 @@ export async function createOrder(
     });
   } catch (error) {
     if (error instanceof Error && error.message === "SOLD_OUT") {
-      return {
-        error:
-          "Tyvärr hann ett av originalverken i din varukorg säljas till någon annan. Uppdatera varukorgen och försök igen.",
-      };
+      return { error: t("errors.soldOutDuringCheckout") };
     }
     throw error;
   }
@@ -252,8 +246,8 @@ export async function createOrder(
             },
           ]
         : undefined,
-      success_url: `${siteUrl}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl}/kassa`,
+      success_url: `${siteUrl}/${data.lng}/tack/${orderNumber}?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/${data.lng}/kassa`,
       metadata: { orderId: order.id },
     },
     { idempotencyKey: data.idempotencyKey },
@@ -265,7 +259,7 @@ export async function createOrder(
   });
 
   if (!session.url) {
-    return { error: "Kunde inte starta Stripe-betalningen. Försök igen." };
+    return { error: t("errors.stripeStartFailed") };
   }
 
   redirect(session.url);

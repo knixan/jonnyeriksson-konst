@@ -3,22 +3,34 @@
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { use } from "react";
 
 import { useCart } from "@/components/cart/cart-context";
 import { buttonVariants } from "@/components/ui/button";
+import { useTranslation } from "@/i18n/client";
+import { resolveLng } from "@/i18n/settings";
 import { formatPrice } from "@/lib/format";
 import { isOptimizableImageUrl } from "@/lib/images";
-/* komponent för varukorg-sidan, med lista över produkter i varukorgen, möjlighet att ändra antal eller ta bort produkter, 
+/* komponent för varukorg-sidan, med lista över produkter i varukorgen, möjlighet att ändra antal eller ta bort produkter,
 samt en sammanfattning av delsumma och länk till kassan. Använder useCart-hooken för att hantera varukorgens innehåll. */
-export default function CartPage() {
+export default function CartPage({
+  params,
+}: {
+  params: Promise<{ lng: string }>;
+}) {
+  const lng = resolveLng(use(params).lng);
+  const { t } = useTranslation("cart");
   const { items, setQuantity, removeItem, subtotalOre } = useCart();
 
   if (!items.length) {
     return (
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-24 text-center">
-        <h1 className="text-4xl text-foreground">Din varukorg är tom</h1>
-        <Link href="/produkter" className={buttonVariants({ variant: "cta" })}>
-          Se konstverk
+        <h1 className="text-4xl text-foreground">{t("empty")}</h1>
+        <Link
+          href={`/${lng}/produkter`}
+          className={buttonVariants({ variant: "cta" })}
+        >
+          {t("viewArtwork")}
         </Link>
       </div>
     );
@@ -26,7 +38,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-4xl text-foreground">Varukorg</h1>
+      <h1 className="text-4xl text-foreground">{t("title")}</h1>
       <div className="mt-8 flex flex-col gap-6">
         {items.map((item) => (
           <div
@@ -55,7 +67,7 @@ export default function CartPage() {
                 </div>
                 <button
                   type="button"
-                  aria-label="Ta bort"
+                  aria-label={t("remove")}
                   onClick={() => removeItem(item.variantId)}
                   className="text-muted-foreground hover:text-accent"
                 >
@@ -66,7 +78,7 @@ export default function CartPage() {
                 <div className="flex items-center gap-3 rounded-full border border-border px-3 py-1">
                   <button
                     type="button"
-                    aria-label="Minska antal"
+                    aria-label={t("decrease")}
                     onClick={() =>
                       setQuantity(item.variantId, item.quantity - 1)
                     }
@@ -79,7 +91,7 @@ export default function CartPage() {
                   </span>
                   <button
                     type="button"
-                    aria-label="Öka antal"
+                    aria-label={t("increase")}
                     onClick={() =>
                       setQuantity(item.variantId, item.quantity + 1)
                     }
@@ -98,22 +110,22 @@ export default function CartPage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between text-lg">
-        <span className="text-primary">Delsumma</span>
+        <span className="text-primary">{t("subtotal")}</span>
         <span className="text-foreground">{formatPrice(subtotalOre)}</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
-        Frakt beräknas i kassan.
+        {t("shippingCalculatedAtCheckout")}
       </p>
 
       <Link
-        href="/kassa"
+        href={`/${lng}/kassa`}
         className={buttonVariants({
           variant: "cta",
           size: "lg",
           className: "mt-6 w-full",
         })}
       >
-        Till kassan
+        {t("toCheckout")}
       </Link>
     </div>
   );

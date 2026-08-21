@@ -1,0 +1,20 @@
+{
+  "latestArtwork": "Latest artwork",
+  "viewAll": "View all",
+  "hero": {
+    "eyebrow": "Places · Objects · Imagination",
+    "heading": "Feeling over precision",
+    "subheading": "I'm inspired by places, objects and imagination. When I paint, I try to capture the feeling and mood of my subject rather than render it exactly as it looks.",
+    "cta": "Discover the artwork"
+  },
+  "features": {
+    "places": "Inspired by places",
+    "objects": "Objects with character",
+    "imagination": "Imagination without limits",
+    "selfTaught": "Self-taught artist"
+  },
+  "about": {
+    "heading": "About the artist",
+    "body": "My art ranges from playful, colorful motifs made for the very youngest to more vivid pieces with a modern feel. I draw inspiration from places, objects and moments that stir emotion or leave a lasting impression on me."
+  }
+}

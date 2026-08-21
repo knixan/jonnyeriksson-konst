@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { getT } from "@/i18n/server";
+import type { Language } from "@/i18n/settings";
+import { localizedField } from "@/lib/localized";
 import { SITE_SETTINGS_QUERY, type SiteSettings } from "@/sanity/lib/queries";
 import { sanityFetch } from "@/sanity/lib/live";
 
@@ -10,11 +13,14 @@ const fallbackContact = {
   instagramUrl: "https://www.instagram.com/jonnyeriksson.art/",
 };
 
-export async function Footer() {
-  const { data } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+export async function Footer({ lng }: { lng: Language }) {
+  const [{ data }, t] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY }),
+    getT(lng, "common"),
+  ]);
   const settings = data as SiteSettings | null;
   const contact = settings?.contact;
-  const footerText = settings?.footer?.text;
+  const footerText = localizedField(lng, settings?.footer?.text);
 
   const email = contact?.email || fallbackContact.email;
   const location = contact?.location || fallbackContact.location;
@@ -28,7 +34,7 @@ Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <Link
-            href="/"
+            href={`/${lng}`}
             className="flex flex-col items-start leading-none text-primary-foreground"
           >
             <span className="font-script text-xl sm:text-5xl">
@@ -133,8 +139,7 @@ Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
         </div>
       </div>
       <div className="border-t border-footer-foreground/10 px-6 py-4 text-center text-xs text-footer-foreground/50">
-        © {new Date().getFullYear()} Jonny Eriksson - Kod och Design av Josefine
-        Eriksson
+        © {new Date().getFullYear()} Jonny Eriksson - {t("footer.credit")}
       </div>
     </footer>
   );

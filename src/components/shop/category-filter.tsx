@@ -1,15 +1,21 @@
 import Link from "next/link";
 
+import type { Language } from "@/i18n/settings";
+import { localized } from "@/lib/localized";
 import { cn } from "@/lib/utils";
 import type { getCategories } from "@/lib/products";
 
 type Category = Awaited<ReturnType<typeof getCategories>>[number];
 
 export function CategoryFilter({
+  lng,
+  t,
   categories,
   activeSlug,
   activeType,
 }: {
+  lng: Language;
+  t: (key: string) => string;
   categories: Category[];
   activeSlug?: string;
   activeType?: "ORIGINAL" | "PRINT";
@@ -22,7 +28,7 @@ baserat på om en kategori är aktiv eller inte.*/
   return (
     <div className="flex flex-wrap gap-2">
       <Link
-        href={`/produkter${typeQuery ? `?${typeQuery}` : ""}`}
+        href={`/${lng}/produkter${typeQuery ? `?${typeQuery}` : ""}`}
         className={cn(
           "rounded-full border border-border px-4 py-1.5 text-sm hover:border-accent hover:text-accent",
           !activeSlug
@@ -30,12 +36,12 @@ baserat på om en kategori är aktiv eller inte.*/
             : "text-primary",
         )}
       >
-        Alla
+        {t("categoryAll")}
       </Link>
       {categories.map((category) => (
         <Link
           key={category.id}
-          href={`/produkter?kategori=${category.slug}${typeQuery ? `&${typeQuery}` : ""}`}
+          href={`/${lng}/produkter?kategori=${category.slug}${typeQuery ? `&${typeQuery}` : ""}`}
           className={cn(
             "rounded-full border border-border px-4 py-1.5 text-sm hover:border-accent hover:text-accent",
             activeSlug === category.slug
@@ -43,7 +49,7 @@ baserat på om en kategori är aktiv eller inte.*/
               : "text-primary",
           )}
         >
-          {category.name}
+          {localized(lng, category.name, category.nameEn)}
         </Link>
       ))}
     </div>

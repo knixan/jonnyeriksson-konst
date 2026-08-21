@@ -1,29 +1,31 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { use, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { sendContactMessage } from "@/app/(storefront)/kontakt/actions";
+import { sendContactMessage } from "./actions";
 import { FormField } from "@/components/shared/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "@/i18n/client";
+import { resolveLng } from "@/i18n/settings";
 
-const formSchema = z.object({
-  name: z.string().min(1, "Ange namn"),
-  email: z.email("Ange en giltig e-postadress"),
-  message: z.string().min(1, "Skriv ett meddelande"),
-});
-
-/* komponent för kontakt-sidan, med formulär för namn, e-post och meddelande. Använder react-hook-form och zod för validering och hantering av formulärdata. 
+/* komponent för kontakt-sidan, med formulär för namn, e-post och meddelande. Använder react-hook-form och zod för validering och hantering av formulärdata.
 Vid inskickning skickas meddelandet via sendContactMessage-funktionen och användaren får feedback via toast-meddelanden. */
 
-type FormValues = z.infer<typeof formSchema>;
+type FormValues = { name: string; email: string; message: string };
 
-export default function ContactPage() {
+export default function ContactPage({
+  params,
+}: {
+  params: Promise<{ lng: string }>;
+}) {
+  const lng = resolveLng(use(params).lng);
+  const { t } = useTranslation("contact");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -32,11 +34,19 @@ export default function ContactPage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(
+      z.object({
+        name: z.string().min(1, t("nameRequired")),
+        email: z.email(t("emailInvalid")),
+        message: z.string().min(1, t("messageRequired")),
+      }),
+    ),
+  });
 
   const onSubmit = async (values: FormValues) => {
     setSubmitting(true);
-    const result = await sendContactMessage(values);
+    const result = await sendContactMessage({ ...values, lng });
     if ("error" in result) {
       toast.error(result.error);
       setSubmitting(false);
@@ -49,28 +59,25 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-xl px-6 py-16">
-      <h1 className="text-4xl text-foreground">Kontakt</h1>
-      <p className="mt-3 text-muted-foreground">
-        Har du en fråga om ett konstverk, en beställning eller vill du bara säga
-        hej? Skriv gärna ett meddelande så hör jag av mig.
-      </p>
+      <h1 className="text-4xl text-foreground">{t("title")}</h1>
+      <p className="mt-3 text-muted-foreground">{t("intro")}</p>
 
       {sent ? (
         <p className="mt-8 rounded-md bg-secondary px-4 py-3 text-sm text-secondary-foreground">
-          Tack för ditt meddelande! Jag återkommer så snart jag kan.
+          {t("sentMessage")}
         </p>
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="mt-8 flex flex-col gap-4"
         >
-          <FormField label="Namn" error={errors.name?.message}>
+          <FormField label={t("name")} error={errors.name?.message}>
             <Input {...register("name")} />
           </FormField>
-          <FormField label="E-post" error={errors.email?.message}>
+          <FormField label={t("email")} error={errors.email?.message}>
             <Input type="email" {...register("email")} />
           </FormField>
-          <FormField label="Meddelande" error={errors.message?.message}>
+          <FormField label={t("message")} error={errors.message?.message}>
             <Textarea rows={6} {...register("message")} />
           </FormField>
           <Button
@@ -80,7 +87,7 @@ export default function ContactPage() {
             className="w-fit"
             disabled={submitting}
           >
-            {submitting ? "Skickar…" : "Skicka meddelande"}
+            {submitting ? t("submitting") : t("submit")}
           </Button>
         </form>
       )}

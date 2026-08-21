@@ -1,6 +1,49 @@
 import { CogIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
+// Två-språkiga textfält — varje fält blir ett objekt med en svensk och en
+// engelsk version, redigerade sida vid sida i samma dokument i Studio.
+function localeField(
+  name: string,
+  title: string,
+  type: "string" | "text",
+  description?: string,
+) {
+  return defineField({
+    name,
+    title,
+    type: "object",
+    description,
+    options: { columns: 2 },
+    fields: [
+      defineField({ name: "sv", title: "Svenska", type }),
+      defineField({ name: "en", title: "English", type }),
+    ],
+  });
+}
+
+function localeBlockField(name: string, title: string) {
+  return defineField({
+    name,
+    title,
+    type: "object",
+    fields: [
+      defineField({
+        name: "sv",
+        title: "Svenska",
+        type: "array",
+        of: [{ type: "block" }],
+      }),
+      defineField({
+        name: "en",
+        title: "English",
+        type: "array",
+        of: [{ type: "block" }],
+      }),
+    ],
+  });
+}
+
 export const siteSettings = defineType({
   name: "siteSettings",
   title: "Webbplatsinställningar",
@@ -12,14 +55,14 @@ export const siteSettings = defineType({
       title: "Hero",
       type: "object",
       fields: [
-        defineField({
-          name: "eyebrow",
-          title: "Kort text ovanför rubriken",
-          type: "string",
-          description: 'T.ex. "Platser. Föremål. Fantasi."',
-        }),
-        defineField({ name: "heading", title: "Rubrik", type: "string" }),
-        defineField({ name: "subheading", title: "Underrubrik", type: "text" }),
+        localeField(
+          "eyebrow",
+          "Kort text ovanför rubriken",
+          "string",
+          'T.ex. "Platser. Föremål. Fantasi."',
+        ),
+        localeField("heading", "Rubrik", "string"),
+        localeField("subheading", "Underrubrik", "text"),
         defineField({
           name: "image",
           title: "Bild",
@@ -33,13 +76,8 @@ export const siteSettings = defineType({
       title: "Om konstnären",
       type: "object",
       fields: [
-        defineField({ name: "heading", title: "Rubrik", type: "string" }),
-        defineField({
-          name: "body",
-          title: "Text",
-          type: "array",
-          of: [{ type: "block" }],
-        }),
+        localeField("heading", "Rubrik", "string"),
+        localeBlockField("body", "Text"),
         defineField({
           name: "image",
           title: "Bild",
@@ -52,6 +90,7 @@ export const siteSettings = defineType({
       name: "contact",
       title: "Kontakt",
       type: "object",
+      description: "Samma uppgifter oavsett språk — behöver inte översättas.",
       fields: [
         defineField({ name: "phone", title: "Telefonnummer", type: "string" }),
         defineField({ name: "email", title: "E-post", type: "string" }),
@@ -84,7 +123,7 @@ export const siteSettings = defineType({
       name: "footer",
       title: "Sidfot",
       type: "object",
-      fields: [defineField({ name: "text", title: "Text", type: "text" })],
+      fields: [localeField("text", "Text", "text")],
     }),
     defineField({
       name: "announcement",
@@ -97,7 +136,7 @@ export const siteSettings = defineType({
           type: "boolean",
           initialValue: false,
         }),
-        defineField({ name: "text", title: "Text", type: "string" }),
+        localeField("text", "Text", "string"),
       ],
     }),
   ],

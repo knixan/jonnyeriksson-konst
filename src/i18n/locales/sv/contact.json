@@ -1,0 +1,18 @@
+{
+  "title": "Kontakt",
+  "intro": "Har du en fråga om ett konstverk, en beställning eller vill du bara säga hej? Skriv gärna ett meddelande så hör jag av mig.",
+  "sentMessage": "Tack för ditt meddelande! Jag återkommer så snart jag kan.",
+  "name": "Namn",
+  "nameRequired": "Ange namn",
+  "email": "E-post",
+  "emailInvalid": "Ange en giltig e-postadress",
+  "message": "Meddelande",
+  "messageRequired": "Skriv ett meddelande",
+  "submit": "Skicka meddelande",
+  "submitting": "Skickar…",
+  "errors": {
+    "fillRequired": "Fyll i namn, e-post och ett meddelande.",
+    "notConfigured": "Kontaktformuläret är inte konfigurerat ännu. Ring eller maila istället.",
+    "sendFailed": "Kunde inte skicka meddelandet. Försök igen senare."
+  }
+}

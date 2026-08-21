@@ -43,8 +43,10 @@ export default async function EditProductPage(
         submitLabel="Spara ändringar"
         defaultValues={{
           name: product.name,
+          nameEn: product.nameEn ?? "",
           slug: product.slug,
           description: product.description,
+          descriptionEn: product.descriptionEn ?? "",
           type: product.type,
           status: product.status,
           categoryIds: product.categories.map((c) => c.id),

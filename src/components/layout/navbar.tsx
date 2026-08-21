@@ -6,22 +6,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { CartButton } from "@/components/cart/cart-button";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { SearchForm } from "@/components/shop/search-form";
+import { useTranslation } from "@/i18n/client";
+import type { Language } from "@/i18n/settings";
 
-const navLinks = [
-  { href: "/produkter?typ=ORIGINAL", label: "Original målningar" },
-  { href: "/produkter?typ=PRINT", label: "Prints" },
-  { href: "/#om-konstnaren", label: "Om konstnären" },
-  { href: "/kontakt", label: "Kontakt" },
-];
-
-export function Navbar() {
+export function Navbar({ lng }: { lng: Language }) {
+  const { t } = useTranslation("common");
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === `/${lng}`;
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const searchRef = useRef<HTMLDivElement>(null);
+
+  const navLinks = [
+    { href: `/${lng}/produkter?typ=ORIGINAL`, label: t("nav.originals") },
+    { href: `/${lng}/produkter?typ=PRINT`, label: t("nav.prints") },
+    { href: `/${lng}#om-konstnaren`, label: t("nav.about") },
+    { href: `/${lng}/kontakt`, label: t("nav.contact") },
+  ];
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -49,9 +53,9 @@ export function Navbar() {
     };
   }, [searchOpen]);
   /* Det här return statement är för att rendera en navigeringsmeny (navbar) som visas högst upp på sidan.
-Navbar innehåller en logotyp som länkar till startsidan, en lista med navigeringslänkar, en sökknapp som öppnar ett sökformulär och en kundvagnsknapp. 
-Om användaren är på startsidan, är navbaren transparent och ligger ovanpå innehållet. 
-Om användaren är på någon annan sida, är navbaren klistrad högst upp med en bakgrundsfärg och en suddig effekt. 
+Navbar innehåller en logotyp som länkar till startsidan, en lista med navigeringslänkar, en sökknapp som öppnar ett sökformulär och en kundvagnsknapp.
+Om användaren är på startsidan, är navbaren transparent och ligger ovanpå innehållet.
+Om användaren är på någon annan sida, är navbaren klistrad högst upp med en bakgrundsfärg och en suddig effekt.
 På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsmeny med samma länkar och sökformulär. */
   return (
     <header
@@ -63,7 +67,7 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link
-          href="/"
+          href={`/${lng}`}
           className="flex flex-col items-start leading-none text-foreground"
         >
           <span className="font-script text-4xl sm:text-5xl">
@@ -87,7 +91,9 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
           <div ref={searchRef} className="relative">
             <button
               type="button"
-              aria-label={searchOpen ? "Stäng sök" : "Sök"}
+              aria-label={
+                searchOpen ? t("aria.closeSearch") : t("aria.search")
+              }
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((value) => !value)}
               className="block text-muted-foreground hover:text-accent"
@@ -103,20 +109,22 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
             </button>
             {searchOpen ? (
               <SearchForm
+                lng={lng}
                 autoFocus
                 onSubmit={() => setSearchOpen(false)}
                 className="absolute top-full right-0 mt-3 w-64"
               />
             ) : null}
           </div>
-          <CartButton />
+          <LanguageSwitcher lng={lng} />
+          <CartButton lng={lng} />
         </nav>
 
         <div className="flex items-center gap-4 md:hidden">
-          <CartButton />
+          <CartButton lng={lng} />
           <button
             type="button"
-            aria-label={open ? "Stäng meny" : "Öppna meny"}
+            aria-label={open ? t("aria.closeMenu") : t("aria.menu")}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
             className="flex flex-col justify-center gap-1.5 p-1 text-foreground"
@@ -142,7 +150,7 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
 
       {open ? (
         <nav className="flex flex-col gap-4 border-t border-border bg-background px-6 py-4 text-primary md:hidden">
-          <SearchForm />
+          <SearchForm lng={lng} />
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
@@ -154,6 +162,7 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
               </Link>
             ))}
           </div>
+          <LanguageSwitcher lng={lng} className="pt-2" />
         </nav>
       ) : null}
     </header>
