@@ -16,7 +16,10 @@ export function resolveLng(value: string): Language {
   return isLanguage(value) ? value : fallbackLng;
 }
 
-export function getOptions(lng: Language = fallbackLng, ns: string | string[] = defaultNS) {
+export function getOptions(
+  lng: Language = fallbackLng,
+  ns: string | string[] = defaultNS,
+) {
   return {
     supportedLngs: languages,
     fallbackLng,

@@ -1,7 +1,12 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { cookieName, fallbackLng, isLanguage, languages } from "@/i18n/settings";
+import {
+  cookieName,
+  fallbackLng,
+  isLanguage,
+  languages,
+} from "@/i18n/settings";
 
 function detectLocale(request: NextRequest): string {
   const cookieLocale = request.cookies.get(cookieName)?.value;

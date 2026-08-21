@@ -4,18 +4,18 @@ Webbutik för konstnär Jonny Eriksson (Hallsberg), på svenska och engelska (`/
 
 ## Teknikstack
 
-| Del                                                    | Teknik                                                                             |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Ramverk                                                | Next.js 16 (App Router)                                                           |
-| UI                                                     | React 19, Tailwind CSS 4, shadcn/ui (base-ui)                                     |
-| Flerspråkighet                                         | i18next + react-i18next — svenska/engelska, URL:er prefixade `/sv/...` / `/en/...` |
-| Innehåll (hero, om konstnären, kontakt)                | Sanity CMS — tvåspråkiga textfält (sv/en) på varje översättningsbart fält          |
+| Del                                                    | Teknik                                                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Ramverk                                                | Next.js 16 (App Router)                                                                     |
+| UI                                                     | React 19, Tailwind CSS 4, shadcn/ui (base-ui)                                               |
+| Flerspråkighet                                         | i18next + react-i18next — svenska/engelska, URL:er prefixade `/sv/...` / `/en/...`          |
+| Innehåll (hero, om konstnären, kontakt)                | Sanity CMS — tvåspråkiga textfält (sv/en) på varje översättningsbart fält                   |
 | Produkter, kategorier, ordrar, frakt                   | PostgreSQL + Prisma ORM — produkter/kategorier har ett svenskt fält + ett valfritt engelskt |
-| Admin-inloggning                                       | better-auth (e-post/lösenord, glömt/byt lösenord)                                 |
-| Betalning                                              | Stripe Checkout + manuell Swish                                                   |
-| Bilduppladdning                                        | UploadThing                                                                        |
-| Formulär                                               | React Hook Form + Zod                                                             |
-| E-post (kontakt, orderbekräftelse, återställ lösenord) | nodemailer (SMTP)                                                                  |
+| Admin-inloggning                                       | better-auth (e-post/lösenord, glömt/byt lösenord)                                           |
+| Betalning                                              | Stripe Checkout + manuell Swish                                                             |
+| Bilduppladdning                                        | UploadThing                                                                                 |
+| Formulär                                               | React Hook Form + Zod                                                                       |
+| E-post (kontakt, orderbekräftelse, återställ lösenord) | nodemailer (SMTP)                                                                           |
 
 ## Kom igång
 

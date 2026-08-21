@@ -16,9 +16,5 @@ export async function getT(
   await i18nInstance
     .use(initReactI18next)
     .init({ ...getOptions(lng, ns), resources });
-  return i18nInstance.getFixedT(
-    lng,
-    Array.isArray(ns) ? ns[0] : ns,
-    keyPrefix,
-  );
+  return i18nInstance.getFixedT(lng, Array.isArray(ns) ? ns[0] : ns, keyPrefix);
 }

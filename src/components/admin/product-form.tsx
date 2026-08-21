@@ -126,9 +126,7 @@ export function ProductForm({
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-name-en">
-              Namn (engelska, valfritt)
-            </Label>
+            <Label htmlFor="product-name-en">Namn (engelska, valfritt)</Label>
             <Input id="product-name-en" {...register("nameEn")} />
             <p className="text-xs text-muted-foreground">
               Visar det svenska namnet på engelska sidor om tomt.

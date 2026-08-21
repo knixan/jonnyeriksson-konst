@@ -91,9 +91,7 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
           <div ref={searchRef} className="relative">
             <button
               type="button"
-              aria-label={
-                searchOpen ? t("aria.closeSearch") : t("aria.search")
-              }
+              aria-label={searchOpen ? t("aria.closeSearch") : t("aria.search")}
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((value) => !value)}
               className="block text-muted-foreground hover:text-accent"

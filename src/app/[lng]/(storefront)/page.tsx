@@ -29,9 +29,7 @@ export default async function Home({
       <section className="bg-card">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="mb-10 flex items-end justify-between">
-            <h2 className="text-4xl text-foreground">
-              {t("latestArtwork")}
-            </h2>
+            <h2 className="text-4xl text-foreground">{t("latestArtwork")}</h2>
             <Link
               href={`/${lng}/produkter`}
               className="text-sm text-primary hover:text-accent"

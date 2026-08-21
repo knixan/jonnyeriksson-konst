@@ -133,10 +133,7 @@ export default function CheckoutPage({
           <FormField label={t("phone")} error={errors.phone?.message}>
             <Input {...register("phone")} />
           </FormField>
-          <FormField
-            label={t("postalCode")}
-            error={errors.postalCode?.message}
-          >
+          <FormField label={t("postalCode")} error={errors.postalCode?.message}>
             <Input {...register("postalCode")} />
           </FormField>
           <FormField

@@ -26,7 +26,11 @@ export default async function ProductPage({
   }
 
   const name = localized(lng, product.name, product.nameEn);
-  const description = localized(lng, product.description, product.descriptionEn);
+  const description = localized(
+    lng,
+    product.description,
+    product.descriptionEn,
+  );
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-2">
