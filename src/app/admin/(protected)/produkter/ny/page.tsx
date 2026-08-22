@@ -19,7 +19,6 @@ export default async function NewProductPage() {
         defaultValues={{
           name: "",
           nameEn: "",
-          slug: "",
           description: "",
           descriptionEn: "",
           type: "PRINT",

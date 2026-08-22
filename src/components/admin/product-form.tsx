@@ -13,8 +13,9 @@ import {
 } from "react-hook-form";
 import { toast } from "sonner";
 
-/* form för produkter, med fält för namn, slug, beskrivning, typ, status, kategorier,
-bilder och varianter (storlek, pris, i lager, fraktklass) */
+/* form för produkter, med fält för namn, beskrivning, typ, status, kategorier,
+bilder och varianter (storlek, pris, i lager, fraktklass). Slugen (URL) genereras
+alltid av servern från namnet — inget fält för den här. */
 
 import {
   ImageUploader,
@@ -29,7 +30,6 @@ import { Textarea } from "@/components/ui/textarea";
 export type ProductFormValues = {
   name: string;
   nameEn: string;
-  slug: string;
   description: string;
   descriptionEn: string;
   type: "ORIGINAL" | "PRINT";
@@ -131,13 +131,6 @@ export function ProductForm({
             <p className="text-xs text-muted-foreground">
               Visar det svenska namnet på engelska sidor om tomt.
             </p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-slug">Slug (URL)</Label>
-            <Input
-              id="product-slug"
-              {...register("slug", { required: true })}
-            />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="product-type">Typ</Label>

@@ -44,7 +44,6 @@ export default async function EditProductPage(
         defaultValues={{
           name: product.name,
           nameEn: product.nameEn ?? "",
-          slug: product.slug,
           description: product.description,
           descriptionEn: product.descriptionEn ?? "",
           type: product.type,

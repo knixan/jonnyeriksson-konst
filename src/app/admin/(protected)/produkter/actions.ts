@@ -3,23 +3,15 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { languages } from "@/i18n/settings";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/require-session";
+import { slugify } from "@/lib/slug";
 import type { ProductFormValues } from "@/components/admin/product-form";
 
-// Slugen används rakt av i URL:er och revalidatePath(`/produkter/${slug}`) —
-// utan formatkontroll kan t.ex. ett "/" i slugen ge en felaktig revalidate-path.
 const productSchema = z.object({
   name: z.string().min(1).max(200),
   nameEn: z.string().max(200).optional(),
-  slug: z
-    .string()
-    .min(1)
-    .max(200)
-    .regex(
-      /^[a-z0-9]+(-[a-z0-9]+)*$/,
-      "Slugen får bara innehålla små bokstäver, siffror och bindestreck.",
-    ),
   descriptionEn: z.string().max(5000).optional(),
 });
 
@@ -43,17 +35,26 @@ function normalizeVariants(values: ProductFormValues) {
   return values.variants;
 }
 
+function revalidateProductPaths(...slugs: string[]) {
+  revalidatePath("/admin/produkter");
+  for (const lng of languages) {
+    revalidatePath(`/${lng}/produkter`);
+    for (const slug of slugs) {
+      revalidatePath(`/${lng}/produkter/${slug}`);
+    }
+  }
+}
+
 export async function createProduct(values: ProductFormValues) {
   await requireSession();
 
   const parsed = productSchema.safeParse({
     name: values.name,
     nameEn: values.nameEn,
-    slug: values.slug,
     descriptionEn: values.descriptionEn,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
+    return { error: parsed.error.issues[0]?.message ?? "Namn krävs." };
   }
   if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
     return {
@@ -62,12 +63,16 @@ export async function createProduct(values: ProductFormValues) {
     };
   }
 
+  // Slugen genereras alltid från namnet — admin redigerar den aldrig direkt,
+  // så URL:en matchar alltid titeln (bara a-z/0-9/bindestreck).
+  const slug = slugify(values.name);
+
   try {
     await prisma.product.create({
       data: {
         name: values.name,
         nameEn: emptyToNull(values.nameEn),
-        slug: values.slug,
+        slug,
         description: values.description,
         descriptionEn: emptyToNull(values.descriptionEn),
         type: values.type,
@@ -94,12 +99,12 @@ export async function createProduct(values: ProductFormValues) {
     });
   } catch {
     return {
-      error: "Kunde inte skapa produkten. Kontrollera att slugen är unik.",
+      error:
+        "Kunde inte skapa produkten. En annan produkt har redan samma namn/URL.",
     };
   }
 
-  revalidatePath("/admin/produkter");
-  revalidatePath("/produkter");
+  revalidateProductPaths(slug);
 }
 
 export async function updateProduct(
@@ -111,11 +116,10 @@ export async function updateProduct(
   const parsed = productSchema.safeParse({
     name: values.name,
     nameEn: values.nameEn,
-    slug: values.slug,
     descriptionEn: values.descriptionEn,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Namn och slug krävs." };
+    return { error: parsed.error.issues[0]?.message ?? "Namn krävs." };
   }
   if (normalizeVariants(values).some((variant) => !variant.shippingRateId)) {
     return {
@@ -124,6 +128,12 @@ export async function updateProduct(
     };
   }
 
+  const existing = await prisma.product.findUnique({
+    where: { id: productId },
+    select: { slug: true },
+  });
+  const slug = slugify(values.name);
+
   try {
     await prisma.$transaction([
       prisma.product.update({
@@ -131,7 +141,7 @@ export async function updateProduct(
         data: {
           name: values.name,
           nameEn: emptyToNull(values.nameEn),
-          slug: values.slug,
+          slug,
           description: values.description,
           descriptionEn: emptyToNull(values.descriptionEn),
           type: values.type,
@@ -163,13 +173,16 @@ export async function updateProduct(
     ]);
   } catch {
     return {
-      error: "Kunde inte spara produkten. Kontrollera att slugen är unik.",
+      error:
+        "Kunde inte spara produkten. En annan produkt har redan samma namn/URL.",
     };
   }
 
-  revalidatePath("/admin/produkter");
-  revalidatePath("/produkter");
-  revalidatePath(`/produkter/${values.slug}`);
+  // Om namnet (och därmed slugen) ändrats måste den gamla URL:en revalideras
+  // också, annars kan den fortsätta visa cachad, inaktuell data.
+  revalidateProductPaths(
+    ...(existing && existing.slug !== slug ? [existing.slug, slug] : [slug]),
+  );
 }
 
 export async function setProductStatus(
@@ -177,15 +190,15 @@ export async function setProductStatus(
   status: "DRAFT" | "ACTIVE",
 ) {
   await requireSession();
-  await prisma.product.update({ where: { id: productId }, data: { status } });
-  revalidatePath("/admin/produkter");
-  revalidatePath("/produkter");
+  const product = await prisma.product.update({
+    where: { id: productId },
+    data: { status },
+  });
+  revalidateProductPaths(product.slug);
 }
 
 export async function deleteProduct(productId: string) {
   await requireSession();
   const product = await prisma.product.delete({ where: { id: productId } });
-  revalidatePath("/admin/produkter");
-  revalidatePath("/produkter");
-  revalidatePath(`/produkter/${product.slug}`);
+  revalidateProductPaths(product.slug);
 }
