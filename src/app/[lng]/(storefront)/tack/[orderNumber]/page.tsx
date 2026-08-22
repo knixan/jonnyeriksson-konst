@@ -10,10 +10,13 @@ fraktkostnad och totalpris. Använder prisma för att hämta orderdata baserat p
 Om ordern inte hittas visas en 404-sida. */
 export default async function OrderConfirmationPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lng: string; orderNumber: string }>;
+  searchParams: Promise<{ session_id?: string }>;
 }) {
   const { lng: rawLng, orderNumber } = await params;
+  const { session_id: sessionId } = await searchParams;
   const lng = resolveLng(rawLng);
   const [order, t] = await Promise.all([
     prisma.order.findUnique({
@@ -23,7 +26,11 @@ export default async function OrderConfirmationPage({
     getT(lng, "checkout"),
   ]);
 
-  if (!order) {
+  // Ordernummer är gissbara (JE-ÅÅÅÅMMDD-XXXX, ~1,7 miljoner kombinationer
+  // per dag), så den här sidan visar inte orderdetaljer åt vem som helst som
+  // gissar rätt — bara åt den som kommer hit via Stripes success_url, som
+  // innehåller den ogissbara session_id:t för just den ordern.
+  if (!order || !order.stripeSessionId || order.stripeSessionId !== sessionId) {
     notFound();
   }
 

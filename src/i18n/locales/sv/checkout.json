@@ -37,6 +37,7 @@
     "orderProcessing": "Den här beställningen behandlas redan eller har gått ut. Ladda om sidan och försök igen.",
     "itemsUnavailable": "Ett eller flera konstverk i varukorgen är inte längre tillgängliga.",
     "soldOutDuringCheckout": "Tyvärr hann ett av originalverken i din varukorg säljas till någon annan. Uppdatera varukorgen och försök igen.",
-    "stripeStartFailed": "Kunde inte starta Stripe-betalningen. Försök igen."
+    "stripeStartFailed": "Kunde inte starta Stripe-betalningen. Försök igen.",
+    "tooManyRequests": "För många beställningsförsök just nu. Vänta en stund och försök igen."
   }
 }

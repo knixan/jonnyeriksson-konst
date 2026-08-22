@@ -13,6 +13,7 @@
   "errors": {
     "fillRequired": "Please fill in your name, email and a message.",
     "notConfigured": "The contact form isn't configured yet. Please call or email instead.",
-    "sendFailed": "Couldn't send the message. Please try again later."
+    "sendFailed": "Couldn't send the message. Please try again later.",
+    "tooManyRequests": "Too many messages sent right now. Please wait a moment and try again."
   }
 }

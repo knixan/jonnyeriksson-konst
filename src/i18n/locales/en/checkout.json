@@ -37,6 +37,7 @@
     "orderProcessing": "This order is already being processed or has expired. Reload the page and try again.",
     "itemsUnavailable": "One or more artworks in your cart are no longer available.",
     "soldOutDuringCheckout": "Unfortunately, one of the original artworks in your cart was just sold to someone else. Refresh your cart and try again.",
-    "stripeStartFailed": "Couldn't start the Stripe payment. Please try again."
+    "stripeStartFailed": "Couldn't start the Stripe payment. Please try again.",
+    "tooManyRequests": "Too many order attempts right now. Please wait a moment and try again."
   }
 }

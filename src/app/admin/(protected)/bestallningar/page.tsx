@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -12,11 +13,29 @@ import {
 import { formatPrice } from "@/lib/format";
 import { orderStatusLabel, paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
+import { cn } from "@/lib/utils";
 
-export default async function AdminOrdersPage() {
-  const orders = await prisma.order.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+const PAGE_SIZE = 50;
+
+export default async function AdminOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sida?: string }>;
+}) {
+  const { sida } = await searchParams;
+  const requestedPage = Number(sida);
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  const [orders, total] = await Promise.all([
+    prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+    prisma.order.count(),
+  ]);
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
     <div className="flex flex-col gap-6">
@@ -59,6 +78,36 @@ export default async function AdminOrdersPage() {
           ))}
         </TableBody>
       </Table>
+
+      {totalPages > 1 ? (
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+          <span>
+            Sida {page} av {totalPages} ({total} beställningar)
+          </span>
+          <div className="flex gap-2">
+            <Link
+              href={`/admin/bestallningar?sida=${page - 1}`}
+              aria-disabled={page <= 1}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                page <= 1 && "pointer-events-none opacity-50",
+              )}
+            >
+              Föregående
+            </Link>
+            <Link
+              href={`/admin/bestallningar?sida=${page + 1}`}
+              aria-disabled={page >= totalPages}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                page >= totalPages && "pointer-events-none opacity-50",
+              )}
+            >
+              Nästa
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

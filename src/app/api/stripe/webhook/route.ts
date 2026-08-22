@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { sendOrderConfirmationEmail } from "@/lib/order-email";
+import { releaseOriginalStock } from "@/lib/order-stock";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 
@@ -19,6 +20,19 @@ async function markOrderPaid(orderId: string) {
     include: { items: true },
   });
   if (order) await sendOrderConfirmationEmail(order);
+}
+
+// Atomär "release" — where: paymentStatus not PAID garanterar att en order
+// som redan hunnit betalas (t.ex. en sen async_payment_succeeded som korsar
+// en expired-webhook) aldrig avbryts eller får sitt originalverk frigivet.
+async function cancelUnpaidOrder(orderId: string) {
+  const updated = await prisma.order.updateMany({
+    where: { id: orderId, paymentStatus: { not: "PAID" } },
+    data: { paymentStatus: "CANCELLED" },
+  });
+  if (updated.count === 0) return;
+
+  await releaseOriginalStock(orderId);
 }
 
 export async function POST(req: NextRequest) {
@@ -70,10 +84,19 @@ export async function POST(req: NextRequest) {
     const session = event.data.object;
     const orderId = session.metadata?.orderId;
     if (orderId) {
-      await prisma.order.updateMany({
-        where: { id: orderId, paymentStatus: { not: "PAID" } },
-        data: { paymentStatus: "CANCELLED" },
-      });
+      await cancelUnpaidOrder(orderId);
+    }
+  }
+
+  // Stripe Checkout-sessioner går ut (som standard efter 24 timmar) om kunden
+  // aldrig slutför betalningen — t.ex. om de bara lämnar sidan. Utan den här
+  // hanteringen förblir ordern PENDING och ett eventuellt originalverk i den
+  // förblir markerat som slutsålt för alltid, trots att inget köp gjordes.
+  if (event.type === "checkout.session.expired") {
+    const session = event.data.object;
+    const orderId = session.metadata?.orderId;
+    if (orderId) {
+      await cancelUnpaidOrder(orderId);
     }
   }
 

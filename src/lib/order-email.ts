@@ -77,3 +77,35 @@ export async function sendOrderShippedEmail(order: Order) {
     { logLabel: `skickad-mejl (${order.orderNumber})` },
   );
 }
+
+export async function sendOrderCancelledEmail(order: Order) {
+  if (!mailer) {
+    console.error("Kan inte skicka avbruten-mejl: SMTP är inte konfigurerat.");
+    return;
+  }
+
+  const wasRefunded = order.paymentStatus === "REFUNDED";
+
+  const text = [
+    `Hej ${order.customerName},`,
+    "",
+    `Din beställning ${order.orderNumber} har avbrutits.`,
+    wasRefunded
+      ? "Betalningen återbetalas till din betalmetod inom några bankdagar."
+      : "",
+    "",
+    "Har du frågor om detta är du varmt välkommen att höra av dig.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  await sendMailWithRetry(
+    {
+      from: process.env.SMTP_USER,
+      to: order.customerEmail,
+      subject: `Din beställning ${order.orderNumber} har avbrutits – jonnyeriksson.art`,
+      text,
+    },
+    { logLabel: `avbruten-mejl (${order.orderNumber})` },
+  );
+}

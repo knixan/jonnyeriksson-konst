@@ -13,6 +13,7 @@
   "errors": {
     "fillRequired": "Fyll i namn, e-post och ett meddelande.",
     "notConfigured": "Kontaktformuläret är inte konfigurerat ännu. Ring eller maila istället.",
-    "sendFailed": "Kunde inte skicka meddelandet. Försök igen senare."
+    "sendFailed": "Kunde inte skicka meddelandet. Försök igen senare.",
+    "tooManyRequests": "För många meddelanden skickade just nu. Vänta en stund och försök igen."
   }
 }

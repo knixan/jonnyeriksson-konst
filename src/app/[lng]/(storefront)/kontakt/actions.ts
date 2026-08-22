@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { languages } from "@/i18n/settings";
 import { mailer } from "@/lib/mailer";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const contactSchema = z.object({
   lng: z.enum(languages),
@@ -28,6 +29,12 @@ export async function sendContactMessage(
   }
   const { name, email, message, lng } = parsed.data;
   const t = await getT(lng, "contact");
+
+  // Best-effort skydd mot spam mot inkorgen — se lib/rate-limit.ts.
+  const ip = await getClientIp();
+  if (!checkRateLimit(`contact:${ip}`, 5, 15 * 60_000)) {
+    return { error: t("errors.tooManyRequests") };
+  }
 
   if (!mailer) {
     return { error: t("errors.notConfigured") };

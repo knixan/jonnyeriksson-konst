@@ -7,6 +7,7 @@ import { getT } from "@/i18n/server";
 import { languages } from "@/i18n/settings";
 import { variantLabel } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { stripe } from "@/lib/stripe";
 /* valideringsschema för kassa-formuläret, med fält för namn, e-post, telefon, adress, postnummer och ort.
 Använder zod för att säkerställa att alla fält är ifyllda och att e-postadressen är giltig. */
@@ -31,7 +32,9 @@ const checkoutSchema = z.object({
     .array(
       z.object({
         variantId: z.string(),
-        quantity: z.number().int().positive(),
+        // Tak på 20 st per rad — högre är orealistiskt för konsttryck och
+        // skyddar mot orimliga/felaktiga beställningar från manipulerad indata.
+        quantity: z.number().int().positive().max(20),
       }),
     )
     .min(1),
@@ -107,6 +110,13 @@ export async function createOrder(
   }
   const data = parsed.data;
   const t = await getT(data.lng, "checkout");
+
+  // Best-effort skydd mot skriptad missbruk (t.ex. att medvetet reservera och
+  // aldrig betala för originalverk för att låsa dem) — se lib/rate-limit.ts.
+  const ip = await getClientIp();
+  if (!checkRateLimit(`create-order:${ip}`, 8, 10 * 60_000)) {
+    return { error: t("errors.tooManyRequests") };
+  }
 
   if (!stripe) {
     return { error: t("errors.paymentNotConfigured") };

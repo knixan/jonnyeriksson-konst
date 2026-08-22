@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
-import { sendOrderShippedEmail } from "@/lib/order-email";
+import { sendOrderCancelledEmail, sendOrderShippedEmail } from "@/lib/order-email";
+import { releaseOriginalStock } from "@/lib/order-stock";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/require-session";
 
@@ -47,6 +48,14 @@ export async function updateOrderStatus(orderId: string, formData: FormData) {
     await sendOrderShippedEmail(updated);
   }
 
+  // Samma sak för avbruten: bara vid själva övergången, och bara då frigörs
+  // ett ev. reserverat originalverk — annars förblir det slutsålt för alltid
+  // trots att ordern som reserverade det avbröts.
+  if (status === "CANCELLED" && existing?.status !== "CANCELLED") {
+    await releaseOriginalStock(orderId);
+    await sendOrderCancelledEmail(updated);
+  }
+
   revalidatePath(`/admin/bestallningar/${orderId}`);
   revalidatePath("/admin/bestallningar");
 }
@@ -71,6 +80,9 @@ export async function deleteOrder(
     };
   }
 
+  // Frigör ett ev. reserverat originalverk innan ordern (och dess orderrader)
+  // tas bort, annars går det inte längre att slå upp vilka varianter den låste.
+  await releaseOriginalStock(orderId);
   await prisma.order.delete({ where: { id: orderId } });
   revalidatePath("/admin/bestallningar");
 }
