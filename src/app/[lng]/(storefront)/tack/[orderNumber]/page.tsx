@@ -65,6 +65,13 @@ export default async function OrderConfirmationPage({
             ? t("confirmation.paid")
             : t("confirmation.pending")}
         </p>
+        {order.trackingNumber ? (
+          <p className="mt-1 text-sm">
+            {t("confirmation.trackingNumber", {
+              trackingNumber: order.trackingNumber,
+            })}
+          </p>
+        ) : null}
       </div>
     </div>
   );

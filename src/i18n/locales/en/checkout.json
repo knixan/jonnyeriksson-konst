@@ -28,7 +28,8 @@
     "title": "Thank you for your order!",
     "orderNumber": "Order number: {{orderNumber}}",
     "paid": "Your payment is confirmed.",
-    "pending": "We'll confirm your payment shortly."
+    "pending": "We'll confirm your payment shortly.",
+    "trackingNumber": "Tracking number: {{trackingNumber}}"
   },
   "errors": {
     "formHasErrors": "The form contains errors. Please check your details.",

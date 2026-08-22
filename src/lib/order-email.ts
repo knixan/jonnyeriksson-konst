@@ -48,3 +48,32 @@ export async function sendOrderConfirmationEmail(
     { logLabel: `orderbekräftelse (${order.orderNumber})` },
   );
 }
+
+export async function sendOrderShippedEmail(order: Order) {
+  if (!mailer) {
+    console.error("Kan inte skicka skickad-mejl: SMTP är inte konfigurerat.");
+    return;
+  }
+
+  const text = [
+    `Hej ${order.customerName},`,
+    "",
+    `Din beställning ${order.orderNumber} är nu skickad!`,
+    "",
+    order.trackingNumber ? `Spårningsnummer: ${order.trackingNumber}` : "",
+    "",
+    "Tack för ditt köp!",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  await sendMailWithRetry(
+    {
+      from: process.env.SMTP_USER,
+      to: order.customerEmail,
+      subject: `Din beställning ${order.orderNumber} är skickad – jonnyeriksson.art`,
+      text,
+    },
+    { logLabel: `skickad-mejl (${order.orderNumber})` },
+  );
+}

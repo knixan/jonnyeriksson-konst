@@ -28,7 +28,8 @@
     "title": "Tack för din beställning!",
     "orderNumber": "Ordernummer: {{orderNumber}}",
     "paid": "Din betalning är bekräftad.",
-    "pending": "Vi bekräftar din betalning inom kort."
+    "pending": "Vi bekräftar din betalning inom kort.",
+    "trackingNumber": "Spårningsnummer: {{trackingNumber}}"
   },
   "errors": {
     "formHasErrors": "Formuläret innehåller fel. Kontrollera dina uppgifter.",

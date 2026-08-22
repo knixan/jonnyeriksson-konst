@@ -137,6 +137,7 @@ model Order {
   // nätverksretries på "Genomför köp" skapar två ordrar/Stripe-sessioner för
   // samma varukorg. Nullable för ordrar skapade innan fältet infördes.
   idempotencyKey  String?       @unique
+  trackingNumber  String?
   notes           String?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt

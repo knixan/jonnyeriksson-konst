@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { sendOrderShippedEmail } from "@/lib/order-email";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/require-session";
 
@@ -16,22 +17,36 @@ export async function updateOrderStatus(orderId: string, formData: FormData) {
   )
     return;
 
+  const trackingNumberRaw = String(formData.get("trackingNumber") ?? "")
+    .trim()
+    .slice(0, 100);
+  const trackingNumber = trackingNumberRaw || null;
+
+  const existing = await prisma.order.findUnique({
+    where: { id: orderId },
+    select: { status: true, paymentStatus: true },
+  });
+
   // En avbruten order som redan var betald markeras som återbetald — det
   // ändrar bara etiketten i adminpanelen, den faktiska återbetalningen görs
   // separat i Stripe Dashboard.
-  const order = await prisma.order.findUnique({
-    where: { id: orderId },
-    select: { paymentStatus: true },
-  });
   const paymentStatus =
-    status === "CANCELLED" && order?.paymentStatus === "PAID"
+    status === "CANCELLED" && existing?.paymentStatus === "PAID"
       ? "REFUNDED"
       : undefined;
 
-  await prisma.order.update({
+  const updated = await prisma.order.update({
     where: { id: orderId },
-    data: { status, paymentStatus },
+    data: { status, paymentStatus, trackingNumber },
   });
+
+  // Skickar bara "skickad"-mejlet när statusen faktiskt ändras TILL Skickad —
+  // inte varje gång formuläret sparas medan ordern redan är skickad (t.ex.
+  // om spårningsnumret rättas i efterhand).
+  if (status === "SHIPPED" && existing?.status !== "SHIPPED") {
+    await sendOrderShippedEmail(updated);
+  }
+
   revalidatePath(`/admin/bestallningar/${orderId}`);
   revalidatePath("/admin/bestallningar");
 }
