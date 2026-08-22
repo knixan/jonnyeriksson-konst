@@ -10,13 +10,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatPrice } from "@/lib/format";
+import { orderStatusLabel, paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
-
-const paymentStatusLabel: Record<string, string> = {
-  PENDING: "Ej betald",
-  PAID: "Betald",
-  CANCELLED: "Avbruten",
-};
 
 export default async function AdminOrdersPage() {
   const orders = await prisma.order.findMany({
@@ -58,7 +53,7 @@ export default async function AdminOrdersPage() {
                   {paymentStatusLabel[order.paymentStatus]}
                 </Badge>
               </TableCell>
-              <TableCell>{order.status}</TableCell>
+              <TableCell>{orderStatusLabel[order.status]}</TableCell>
               <TableCell>{formatPrice(order.totalOre)}</TableCell>
             </TableRow>
           ))}

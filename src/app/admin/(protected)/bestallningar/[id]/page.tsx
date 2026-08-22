@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 
+import { DeleteOrderButton } from "@/components/admin/delete-order-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
+import { paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
 
 import { updateOrderStatus } from "../actions";
@@ -25,7 +27,7 @@ export default async function AdminOrderDetailPage(
       <div className="flex items-center justify-between">
         <h1 className="text-3xl text-foreground">{order.orderNumber}</h1>
         <Badge variant={order.paymentStatus === "PAID" ? "default" : "outline"}>
-          {order.paymentStatus}
+          {paymentStatusLabel[order.paymentStatus]}
         </Badge>
       </div>
 
@@ -86,12 +88,24 @@ export default async function AdminOrderDetailPage(
             <option value="NEW">Ny</option>
             <option value="PROCESSING">Behandlas</option>
             <option value="SHIPPED">Skickad</option>
+            <option value="CANCELLED">Avbruten</option>
           </select>
           <Button type="submit" variant="outline" size="sm">
             Uppdatera
           </Button>
         </form>
       </section>
+
+      {order.paymentStatus === "PENDING" ? (
+        <section className="rounded-md border border-destructive/50 p-4 text-sm">
+          <h2 className="mb-2 text-foreground">Ta bort order</h2>
+          <p className="mb-3 text-muted-foreground">
+            Ordern är inte betald, så den kan tas bort helt istället för att
+            bara markeras som avbruten.
+          </p>
+          <DeleteOrderButton orderId={order.id} orderNumber={order.orderNumber} />
+        </section>
+      ) : null}
     </div>
   );
 }

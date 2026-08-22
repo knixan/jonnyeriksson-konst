@@ -30,12 +30,14 @@ enum PaymentStatus {
   PENDING
   PAID
   CANCELLED
+  REFUNDED
 }
 
 enum OrderStatus {
   NEW
   PROCESSING
   SHIPPED
+  CANCELLED
 }
 
 model Category {
