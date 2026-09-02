@@ -5,8 +5,14 @@ import { createProduct } from "../actions";
 
 export default async function NewProductPage() {
   const [categories, shippingRates] = await Promise.all([
-    prisma.category.findMany({ orderBy: { name: "asc" } }),
-    prisma.shippingRate.findMany({ orderBy: { sortOrder: "asc" } }),
+    prisma.category.findMany({
+      orderBy: { name: "asc" },
+      select: { id: true, name: true },
+    }),
+    prisma.shippingRate.findMany({
+      orderBy: { sortOrder: "asc" },
+      select: { id: true, name: true, priceOre: true },
+    }),
   ]);
 
   return (

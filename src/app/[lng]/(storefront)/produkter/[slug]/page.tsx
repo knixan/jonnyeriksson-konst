@@ -51,7 +51,19 @@ export default async function ProductPage({
             productSlug={product.slug}
             productName={name}
             imageUrl={product.images[0]?.url}
-            variants={product.variants}
+            // Plockar bara de fält VariantSelector faktiskt använder — den är
+            // en klientkomponent, så allt som skickas in serialiseras till
+            // webbläsaren. Att skicka hela Prisma-raden (produktId, intern
+            // sorteringsordning, fraktklass-id) vore ofarligt idag, men gör
+            // det lätt att av misstag börja läcka känsligare fält hit den
+            // dagen någon läggs till på ProductVariant.
+            variants={product.variants.map((variant) => ({
+              id: variant.id,
+              size: variant.size,
+              framed: variant.framed,
+              priceOre: variant.priceOre,
+              inStock: variant.inStock,
+            }))}
           />
         </div>
       </div>

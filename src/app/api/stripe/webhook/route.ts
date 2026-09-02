@@ -55,8 +55,13 @@ export async function POST(req: NextRequest) {
   try {
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (error) {
+    // Logga hela felet server-side men skicka bara ett generiskt svar —
+    // den här endpointen är öppen för hela internet (Stripe kan inte
+    // autentisera sig på annat sätt), så den ska inte eka tillbaka interna
+    // felmeddelanden till vem som helst som skickar ett ogiltigt anrop.
+    console.error("Ogiltig Stripe-webhook-signatur:", error);
     return NextResponse.json(
-      { error: `Ogiltig webhook-signatur: ${(error as Error).message}` },
+      { error: "Ogiltig webhook-signatur" },
       { status: 400 },
     );
   }
