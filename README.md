@@ -39,7 +39,7 @@ cp .env.example .env
 | `CONTACT_EMAIL_TO`                                                                   | Vart kontaktformuläret skickas (faller tillbaka på en hårdkodad adress om tom)                                                                                                                                                                              |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET`                       | Sanity-projekt                                                                                                                                                                                                                                              |
 | `SANITY_API_READ_TOKEN`                                                              | Läs-token för Live Content API — skapas i [manage.sanity.io](https://manage.sanity.io) under API → Tokens                                                                                                                                                   |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Kortbetalning i kassan Se [Betalning](#betalning) för hur webhooken testas lokalt                                                                                                            |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Kortbetalning i kassan Se [Betalning](#betalning) för hur webhooken testas lokalt                                                                                                                                                                           |
 | `UPLOADTHING_TOKEN`                                                                  | Bilduppladdning i adminpanelen                                                                                                                                                                                                                              |
 | `NEXT_PUBLIC_SITE_URL`                                                               | Bas-URL för Stripe-redirects, lösenordsåterställningslänkar m.m.                                                                                                                                                                                            |
 
@@ -93,7 +93,7 @@ prisma/schema.prisma           Datamodell för produkter (+nameEn/descriptionEn)
 ## Betalning
 
 - **Kort**: Stripe Checkout (hosted), priset hämtas direkt från produktens variant i databasen vid köptillfället — inga produkter/priser behöver skapas i Stripe Dashboard. Begränsat till kortbetalning (`payment_method_types: ["card"]`) så inga fördröjda betalmetoder kan markera en order som betald i förtid. Varje kassaförsök har en idempotency-nyckel som förhindrar dubbla ordrar/betalningar vid dubbelklick eller nätverksretries. Webhook på `/api/stripe/webhook` markerar ordern som betald (atomärt, tål dubbla webhook-leveranser) och skickar en orderbekräftelse till kunden (nodemailer, med återförsök).
-  
+
 ### Testa Stripe-betalning lokalt
 
 Webhooken (`checkout.session.completed`) når inte `localhost` utifrån, så för att testa ett fullständigt köp lokalt behövs [Stripe CLI](https://docs.stripe.com/stripe-cli):
@@ -117,5 +117,6 @@ npm run dev      # utvecklingsserver
 npm run build    # produktionsbygge
 npm run start    # kör produktionsbygge
 npm run lint     # ESLint
-npx tsc --noEmit # typkontroll
+npm run typecheck # typkontroll (next typegen + tsc)
+npm run format    # Prettier
 ```

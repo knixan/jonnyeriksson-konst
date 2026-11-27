@@ -78,7 +78,7 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-md text-primary md:flex">
+        <nav className="text-md hidden items-center gap-6 text-primary md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}

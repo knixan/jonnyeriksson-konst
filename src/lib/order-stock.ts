@@ -15,7 +15,9 @@ export async function releaseOriginalStock(orderId: string) {
 
   const originalVariantIds = items
     .map((item) => item.variant)
-    .filter((variant) => variant !== null && variant.product.type === "ORIGINAL")
+    .filter(
+      (variant) => variant !== null && variant.product.type === "ORIGINAL",
+    )
     .map((variant) => variant!.id);
 
   if (originalVariantIds.length === 0) return;

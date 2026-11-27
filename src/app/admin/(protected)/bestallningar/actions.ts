@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
-import { sendOrderCancelledEmail, sendOrderShippedEmail } from "@/lib/order-email";
+import {
+  sendOrderCancelledEmail,
+  sendOrderShippedEmail,
+} from "@/lib/order-email";
 import { releaseOriginalStock } from "@/lib/order-stock";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/require-session";

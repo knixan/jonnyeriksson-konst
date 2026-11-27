@@ -54,7 +54,7 @@ Rubriken och underrubriken visas ovanpå bilden, och knappen leder användaren t
           className={buttonVariants({
             variant: "brush",
             className:
-              "mt-8 h-auto w-fit gap-2 px-9 py-5 text-sm uppercase tracking-wide",
+              "mt-8 h-auto w-fit gap-2 px-9 py-5 text-sm tracking-wide uppercase",
           })}
         >
           <BrushStroke />

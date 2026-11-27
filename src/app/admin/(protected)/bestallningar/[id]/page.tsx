@@ -125,7 +125,10 @@ export default async function AdminOrderDetailPage(
             Ordern är inte betald, så den kan tas bort helt istället för att
             bara markeras som avbruten.
           </p>
-          <DeleteOrderButton orderId={order.id} orderNumber={order.orderNumber} />
+          <DeleteOrderButton
+            orderId={order.id}
+            orderNumber={order.orderNumber}
+          />
         </section>
       ) : null}
     </div>
