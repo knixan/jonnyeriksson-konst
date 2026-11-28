@@ -14,12 +14,14 @@ import {
 } from "@/components/ui/table";
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 export default async function AdminProductsPage({
   searchParams,
 }: {
   searchParams: Promise<{ sok?: string }>;
 }) {
+  await requireAdminPage();
   const { sok } = await searchParams;
   const search = sok?.trim();
 

@@ -14,6 +14,7 @@ import { formatPrice } from "@/lib/format";
 import { orderStatusLabel, paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
 import { cn } from "@/lib/utils";
+import { requireAdminPage } from "@/lib/require-session";
 
 const PAGE_SIZE = 50;
 
@@ -22,6 +23,7 @@ export default async function AdminOrdersPage({
 }: {
   searchParams: Promise<{ sida?: string }>;
 }) {
+  await requireAdminPage();
   const { sida } = await searchParams;
   const requestedPage = Number(sida);
   const page =

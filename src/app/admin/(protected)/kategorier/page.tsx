@@ -2,10 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 import { createCategory, deleteCategory } from "./actions";
 
 export default async function AdminCategoriesPage() {
+  await requireAdminPage();
   const categories = await prisma.category.findMany({
     orderBy: { name: "asc" },
     include: { _count: { select: { products: true } } },

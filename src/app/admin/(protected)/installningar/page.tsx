@@ -1,6 +1,8 @@
 import { ChangePasswordForm } from "@/components/admin/change-password-form";
+import { requireAdminPage } from "@/lib/require-session";
 
-export default function AdminSettingsPage() {
+export default async function AdminSettingsPage() {
+  await requireAdminPage();
   return (
     <div className="flex max-w-2xl flex-col gap-10">
       <div>

@@ -6,10 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/format";
 import { paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 export default async function AdminOrderDetailPage(
   props: PageProps<"/admin/bestallningar/[id]">,
 ) {
+  await requireAdminPage();
   const { id } = await props.params;
   const order = await prisma.order.findUnique({
     where: { id },

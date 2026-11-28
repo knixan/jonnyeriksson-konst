@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import { DeleteProductButton } from "@/components/admin/delete-product-button";
 import { ProductForm } from "@/components/admin/product-form";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 import { updateProduct } from "../actions";
 
 export default async function EditProductPage(
   props: PageProps<"/admin/produkter/[id]">,
 ) {
+  await requireAdminPage();
   const { id } = await props.params;
 
   const [product, categories, shippingRates] = await Promise.all([

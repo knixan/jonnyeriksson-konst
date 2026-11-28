@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 export default async function AdminDashboardPage() {
+  await requireAdminPage();
   const [productCount, newOrders, recentOrders] = await Promise.all([
     prisma.product.count(),
     prisma.order.count({ where: { status: "NEW" } }),

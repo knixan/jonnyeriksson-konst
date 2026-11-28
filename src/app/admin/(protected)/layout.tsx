@@ -1,20 +1,15 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 import { SignOutButton } from "@/components/admin/sign-out-button";
-import { auth } from "@/lib/auth";
+import { requireAdminPage } from "@/lib/require-session";
 
+// Layouten skyddar inte sidorna under sig – varje sida anropar själv
+// requireAdminPage() (se src/lib/require-session.ts).
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth.api.getSession({ headers: await headers() });
-
-  if (!session) {
-    redirect("/admin/login");
-  }
+  const session = await requireAdminPage();
 
   return (
     <div className="grid min-h-screen grid-cols-[220px_1fr] bg-background">

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 import {
   createShippingRate,
@@ -12,6 +13,7 @@ import {
 // Den här sidan är skyddad och kräver att användaren är inloggad.
 // Om användaren inte är inloggad kommer de att omdirigeras till inloggningssidan.
 export default async function AdminShippingPage() {
+  await requireAdminPage();
   const [settings, shippingRates] = await Promise.all([
     prisma.shippingSettings.findUnique({ where: { id: 1 } }),
     prisma.shippingRate.findMany({ orderBy: { sortOrder: "asc" } }),

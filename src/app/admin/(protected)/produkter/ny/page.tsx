@@ -1,9 +1,11 @@
 import { ProductForm } from "@/components/admin/product-form";
 import { prisma } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/require-session";
 
 import { createProduct } from "../actions";
 
 export default async function NewProductPage() {
+  await requireAdminPage();
   const [categories, shippingRates] = await Promise.all([
     prisma.category.findMany({
       orderBy: { name: "asc" },
