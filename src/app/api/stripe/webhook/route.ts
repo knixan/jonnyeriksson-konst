@@ -13,13 +13,32 @@ async function markOrderPaid(orderId: string) {
     where: { id: orderId, paymentStatus: { not: "PAID" } },
     data: { paymentStatus: "PAID" },
   });
-  if (updated.count === 0) return;
+  if (updated.count === 0) {
+    const existing = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { paymentStatus: true },
+    });
+    if (!existing) {
+      console.error("Stripe betalning saknar order:", orderId);
+    }
+    return;
+  }
 
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: { items: true },
   });
-  if (order) await sendOrderConfirmationEmail(order);
+  if (!order) {
+    console.error("Stripe betalning kunde inte läsa order:", orderId);
+    return;
+  }
+  if (order.status === "CANCELLED") {
+    console.error(
+      "Stripe betalning på avbruten order kräver manuell hantering:",
+      orderId,
+    );
+  }
+  await sendOrderConfirmationEmail(order);
 }
 
 // Atomär "release" — where: paymentStatus not PAID garanterar att en order
@@ -28,7 +47,7 @@ async function markOrderPaid(orderId: string) {
 async function cancelUnpaidOrder(orderId: string) {
   const updated = await prisma.order.updateMany({
     where: { id: orderId, paymentStatus: { not: "PAID" } },
-    data: { paymentStatus: "CANCELLED" },
+    data: { paymentStatus: "CANCELLED", status: "CANCELLED" },
   });
   if (updated.count === 0) return;
 

@@ -81,20 +81,23 @@ model ProductImage {
 }
 
 model ProductVariant {
-  id             String       @id @default(cuid())
-  productId      String
-  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
-  size           String
-  framed         Boolean      @default(false)
-  priceOre       Int
-  inStock        Boolean      @default(true)
-  sortOrder      Int          @default(0)
-  shippingRateId String
-  shippingRate   ShippingRate @relation(fields: [shippingRateId], references: [id])
-  orderItems     OrderItem[]
+  id              String       @id @default(cuid())
+  productId       String
+  product         Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size            String
+  framed          Boolean      @default(false)
+  priceOre        Int
+  inStock         Boolean      @default(true)
+  sortOrder       Int          @default(0)
+  shippingRateId  String
+  shippingRate    ShippingRate @relation(fields: [shippingRateId], references: [id])
+  reservedOrderId String?
+  reservedOrder   Order?       @relation("OrderReservations", fields: [reservedOrderId], references: [id], onDelete: SetNull)
+  orderItems      OrderItem[]
 
   @@unique([productId, size, framed])
   @@index([productId])
+  @@index([reservedOrderId])
 }
 
 // Fraktklass kopplad till varianter, t.ex. "A4", "A3/A2", "Original (gratis)".
@@ -115,32 +118,33 @@ model ShippingSettings {
 }
 
 model Order {
-  id              String        @id @default(cuid())
-  orderNumber     String        @unique
-  customerName    String
-  customerEmail   String
-  customerPhone   String
-  addressLine1    String
-  addressLine2    String?
-  postalCode      String
-  city            String
-  country         String        @default("Sverige")
-  items           OrderItem[]
-  subtotalOre     Int
-  shippingOre     Int
-  totalOre        Int
-  paymentMethod   PaymentMethod
-  paymentStatus   PaymentStatus @default(PENDING)
-  status          OrderStatus   @default(NEW)
-  stripeSessionId String?       @unique
+  id               String           @id @default(cuid())
+  orderNumber      String           @unique
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  addressLine1     String
+  addressLine2     String?
+  postalCode       String
+  city             String
+  country          String           @default("Sverige")
+  items            OrderItem[]
+  subtotalOre      Int
+  shippingOre      Int
+  totalOre         Int
+  paymentMethod    PaymentMethod
+  paymentStatus    PaymentStatus    @default(PENDING)
+  status           OrderStatus      @default(NEW)
+  stripeSessionId  String?          @unique
   // Klientgenererad nyckel per kassaförsök — förhindrar att dubbelklick eller
   // nätverksretries på "Genomför köp" skapar två ordrar/Stripe-sessioner för
   // samma varukorg. Nullable för ordrar skapade innan fältet infördes.
-  idempotencyKey  String?       @unique
-  trackingNumber  String?
-  notes           String?
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  idempotencyKey   String?          @unique
+  trackingNumber   String?
+  notes            String?
+  reservedVariants ProductVariant[] @relation("OrderReservations")
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
 
   @@index([customerEmail])
 }

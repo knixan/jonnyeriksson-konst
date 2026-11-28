@@ -1,15 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { DeleteOrderButton } from "@/components/admin/delete-order-button";
+import { OrderStatusForm } from "@/components/admin/order-status-form";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { formatPrice } from "@/lib/format";
 import { paymentStatusLabel } from "@/lib/order-labels";
 import { prisma } from "@/lib/prisma";
-
-import { updateOrderStatus } from "../actions";
 
 export default async function AdminOrderDetailPage(
   props: PageProps<"/admin/bestallningar/[id]">,
@@ -78,52 +74,21 @@ export default async function AdminOrderDetailPage(
 
       <section className="rounded-md border border-border p-4 text-sm">
         <h2 className="mb-2 text-foreground">Orderstatus</h2>
-        {/* key tvingar en remount efter varje submit — annars återanvänder
-        React samma uncontrolled input-instans men med ett nytt defaultValue,
-        vilket Base UI varnar för (och som inte skulle visa det sparade värdet). */}
-        <form
+        <OrderStatusForm
           key={order.updatedAt.toISOString()}
-          action={updateOrderStatus.bind(null, order.id)}
-          className="flex flex-col gap-3"
-        >
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="trackingNumber">Spårningsnummer</Label>
-            <Input
-              id="trackingNumber"
-              name="trackingNumber"
-              defaultValue={order.trackingNumber ?? ""}
-              placeholder="Valfritt"
-              className="max-w-xs"
-            />
-            <p className="text-xs text-muted-foreground">
-              Skickas med i mejlet till kunden när status sätts till
-              &quot;Skickad&quot;.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <select
-              name="status"
-              defaultValue={order.status}
-              className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
-            >
-              <option value="NEW">Ny</option>
-              <option value="PROCESSING">Behandlas</option>
-              <option value="SHIPPED">Skickad</option>
-              <option value="CANCELLED">Avbruten</option>
-            </select>
-            <Button type="submit" variant="outline" size="sm">
-              Uppdatera
-            </Button>
-          </div>
-        </form>
+          orderId={order.id}
+          status={order.status}
+          trackingNumber={order.trackingNumber ?? ""}
+        />
       </section>
 
       {order.paymentStatus === "PENDING" ? (
         <section className="rounded-md border border-destructive/50 p-4 text-sm">
           <h2 className="mb-2 text-foreground">Ta bort order</h2>
           <p className="mb-3 text-muted-foreground">
-            Ordern är inte betald, så den kan tas bort helt istället för att
-            bara markeras som avbruten.
+            Ordern är inte betald, så den kan tas bort helt om den saknar
+            Stripe-session. En order med Stripe-session markeras som avbruten i
+            stället.
           </p>
           <DeleteOrderButton
             orderId={order.id}

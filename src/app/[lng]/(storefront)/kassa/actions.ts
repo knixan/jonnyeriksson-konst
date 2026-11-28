@@ -196,7 +196,11 @@ export async function createOrder(
         // flera samtidiga köp av samma original kan lyckas. Om färre rader
         // träffas än förväntat har någon annan redan hunnit köpa verket.
         const claimed = await tx.productVariant.updateMany({
-          where: { id: { in: originalVariantIds }, inStock: true },
+          where: {
+            id: { in: originalVariantIds },
+            inStock: true,
+            reservedOrderId: null,
+          },
           data: { inStock: false },
         });
         if (claimed.count !== originalVariantIds.length) {
@@ -204,7 +208,7 @@ export async function createOrder(
         }
       }
 
-      return tx.order.create({
+      const createdOrder = await tx.order.create({
         data: {
           orderNumber,
           idempotencyKey: data.idempotencyKey,
@@ -222,6 +226,19 @@ export async function createOrder(
           items: { create: items },
         },
       });
+
+      if (originalVariantIds.length > 0) {
+        await tx.productVariant.updateMany({
+          where: {
+            id: { in: originalVariantIds },
+            inStock: false,
+            reservedOrderId: null,
+          },
+          data: { reservedOrderId: createdOrder.id },
+        });
+      }
+
+      return createdOrder;
     });
   } catch (error) {
     if (error instanceof Error && error.message === "SOLD_OUT") {

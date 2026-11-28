@@ -24,6 +24,7 @@ function normalizeVariants(values: ProductFormValues) {
     const first = values.variants[0];
     return [
       {
+        id: first?.id,
         size: "Original",
         framed: false,
         priceKr: first?.priceKr ?? 0,
@@ -132,6 +133,28 @@ export async function updateProduct(
     where: { id: productId },
     select: { slug: true },
   });
+  const existingVariants = await prisma.productVariant.findMany({
+    where: { productId },
+    select: {
+      id: true,
+      inStock: true,
+      reservedOrderId: true,
+      orderItems: { select: { id: true }, take: 1 },
+    },
+  });
+  const existingVariantIds = new Set(
+    existingVariants.map((variant) => variant.id),
+  );
+  const variants = normalizeVariants(values);
+  const submittedVariantIds = variants.flatMap((variant) =>
+    variant.id ? [variant.id] : [],
+  );
+  if (
+    submittedVariantIds.some((id) => !existingVariantIds.has(id)) ||
+    new Set(submittedVariantIds).size !== submittedVariantIds.length
+  ) {
+    return { error: "En eller flera varianter hör inte till produkten." };
+  }
   const slug = slugify(values.name);
 
   try {
@@ -158,17 +181,38 @@ export async function updateProduct(
           position,
         })),
       }),
-      prisma.productVariant.deleteMany({ where: { productId } }),
-      prisma.productVariant.createMany({
-        data: normalizeVariants(values).map((variant, sortOrder) => ({
-          productId,
+      ...variants.map((variant, sortOrder) => {
+        const existingVariant = variant.id
+          ? existingVariants.find((item) => item.id === variant.id)
+          : undefined;
+        const inStock =
+          values.type === "ORIGINAL" &&
+          existingVariant &&
+          !existingVariant.inStock
+            ? false
+            : variant.inStock;
+        const data = {
           size: variant.size,
           framed: variant.framed,
           priceOre: Math.round(variant.priceKr * 100),
-          inStock: variant.inStock,
+          inStock,
           shippingRateId: variant.shippingRateId,
           sortOrder,
-        })),
+        };
+        return existingVariant
+          ? prisma.productVariant.update({
+              where: { id: existingVariant.id },
+              data,
+            })
+          : prisma.productVariant.create({ data: { productId, ...data } });
+      }),
+      prisma.productVariant.deleteMany({
+        where: {
+          productId,
+          id: { notIn: submittedVariantIds },
+          reservedOrderId: null,
+          orderItems: { none: {} },
+        },
       }),
     ]);
   } catch {
