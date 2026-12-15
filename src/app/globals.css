@@ -16,6 +16,8 @@
   --color-cta-hover-foreground: var(--cta-hover-foreground);
   --color-footer: var(--footer);
   --color-footer-foreground: var(--footer-foreground);
+  --color-ochre: var(--ochre);
+  --color-sage: var(--sage);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -54,31 +56,43 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  Butikens palett. Kontrast (WCAG) mot --background #F3EDE2:
+  --foreground 11,9 · --cta/--footer 8,2 · --accent 5,2 · --muted-foreground 6,3.
+  --ochre (2,6) och --sage (2,7) klarar INTE text – använd dem bara till dekor
+  (penseldrag, linjer, färgfält). Läsbar ockra-text = text-accent.
+*/
 :root {
-  --background: oklch(96.23% 0.0102 81.8); /* #F6F2EB varm linne */
-  --foreground: oklch(24.5% 0.0048 67.6); /* #22201E kolsvart */
-  --card: oklch(100% 0 0); /* #FFFFFF */
-  --card-foreground: oklch(24.5% 0.0048 67.6); /* #22201E */
-  --popover: oklch(100% 0 0); /* #FFFFFF */
-  --popover-foreground: oklch(24.5% 0.0048 67.6); /* #22201E */
-  --primary: oklch(24.5% 0.0048 67.6); /* #6F4D36 bränd umbra */
-  --primary-foreground: oklch(97.66% 0.0057 84.57); /* #F9F7F3 elfenben */
-  --secondary: oklch(93.12% 0.0171 76.11); /* #EFE7DC ljus sand */
-  --secondary-foreground: oklch(24.5% 0.0048 67.6); /* #22201E */
-  --muted: oklch(93.12% 0.0171 76.11); /* #EFE7DC ljus sand */
-  --muted-foreground: oklch(45.69% 0.0124 67.51); /* #5C5650 varm grå */
-  --accent: oklch(58.266% 0.07837 73.963); /* #B88A4A ockra */
-  --accent-foreground: oklch(24.5% 0.0048 67.6); /* #22201E */
+  --background: oklch(94.78% 0.016 82.79); /* #F3EDE2 varm benvit */
+  --foreground: oklch(29.53% 0.0121 78.11); /* #302C26 mörk kolbrun */
+  --card: oklch(97.98% 0.0086 84.57); /* #FBF8F2 ljust papper */
+  --card-foreground: oklch(29.53% 0.0121 78.11); /* #302C26 */
+  --popover: oklch(97.98% 0.0086 84.57); /* #FBF8F2 */
+  --popover-foreground: oklch(29.53% 0.0121 78.11); /* #302C26 */
+  --primary: oklch(29.53% 0.0121 78.11); /* #302C26 kolbrun */
+  --primary-foreground: oklch(94.78% 0.016 82.79); /* #F3EDE2 */
+  --secondary: oklch(86.34% 0.0323 78.14); /* #DED0BB naturlig beige */
+  --secondary-foreground: oklch(29.53% 0.0121 78.11); /* #302C26 (9,2:1) */
+  --muted: oklch(90.73% 0.0241 79.74); /* #E9DFCF ljus beige */
+  --muted-foreground: oklch(
+    45.31% 0.0183 76.91
+  ); /* #5C554B varm grå (4,9:1 på beige) */
+  --accent: oklch(
+    49.99% 0.0792 74.16
+  ); /* #7E5C2B mörk ockra – läsbar som text */
+  --accent-foreground: oklch(94.78% 0.016 82.79); /* #F3EDE2 */
+  --ochre: oklch(66.64% 0.1008 75.42); /* #B88B48 ockraguld – bara dekor */
+  --sage: oklch(65.82% 0.0345 111.21); /* #92947C dämpad salvia – bara dekor */
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(85.53% 0.0192 75.3); /* #D7CEC2 ljus sten */
-  --input: oklch(85.53% 0.0192 75.3); /* #D7CEC2 ljus sten */
-  --ring: oklch(66.47% 0.0989 73.74); /* #B88A4A ockra */
-  --cta: oklch(25.65% 0.004 84.58); /* #242321 nästan svart */
-  --cta-hover: oklch(66.47% 0.0989 73.74); /* #B88A4A ockra */
-  --cta-foreground: oklch(97.66% 0.0057 84.57); /* #F9F7F3 elfenben */
-  --cta-hover-foreground: oklch(100% 0 0); /* #FFFFFF */
-  --footer: oklch(24.5% 0.0048 67.6); /* #22201E kolsvart */
-  --footer-foreground: oklch(97.66% 0.0057 84.57); /* #F9F7F3 elfenben */
+  --border: oklch(83.81% 0.0349 80.28); /* #D6C8B1 papperskant */
+  --input: oklch(83.81% 0.0349 80.28); /* #D6C8B1 */
+  --ring: oklch(49.99% 0.0792 74.16); /* #7E5C2B */
+  --cta: oklch(39.05% 0.0292 112.91); /* #454735 mörk oliv */
+  --cta-hover: oklch(29.53% 0.0121 78.11); /* #302C26 kolbrun */
+  --cta-foreground: oklch(94.78% 0.016 82.79); /* #F3EDE2 (8,2:1) */
+  --cta-hover-foreground: oklch(94.78% 0.016 82.79); /* #F3EDE2 (11,9:1) */
+  --footer: oklch(39.05% 0.0292 112.91); /* #454735 mörk oliv */
+  --footer-foreground: oklch(94.78% 0.016 82.79); /* #F3EDE2 */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -93,34 +107,48 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Former och texturer för startsidans dekor, genererade som SVG-data
+     (rivna kanter, penseldrag, papper). Används som mask-image, så färgen
+     kommer alltid från temat ovan. */
+  --shape-torn-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1200,0 L1200,10.7 L1164.2,27.1 L1137.7,15.9 L1112.5,22.1 L1090.4,25 L1063.7,30.5 L1027.7,20.1 L997.2,23.2 L962.8,28.7 L934.2,29.8 L912.7,22.7 L881.7,16 L854.1,16.7 L831.1,17.7 L811.8,20.4 L768.2,23.9 L743.2,16.8 L727.4,29.8 L707.2,18.1 L677,21.5 L654.2,9.4 L612.1,25.5 L580.3,30.5 L556.8,18.3 L533.3,11.7 L508.7,28.1 L484,16.9 L440.9,29.9 L408.4,23.5 L372.4,30.2 L342,10.9 L302.1,30.1 L273.2,24.4 L257.4,24.8 L220.8,17 L199,27.6 L164.7,24.4 L133.3,26.1 L95.2,15.9 L64.2,25.5 L43.5,14.9 L0,8 Z'/%3E%3C/svg%3E");
+  --shape-torn-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath transform='matrix(1 0 0 -1 0 40)' d='M0,0 L1200,0 L1200,15.5 L1183.1,18.1 L1145.9,16 L1108.4,22.9 L1083.1,21.4 L1040.7,17.7 L1019.2,17.6 L977,25.5 L955,18.1 L916.6,30.9 L870.8,28.7 L828.5,8.9 L786,24.5 L767.8,30.1 L750.3,8.8 L720.3,25.1 L683.9,26.5 L668.2,21.5 L647.5,13.3 L625,24.3 L592.9,31.2 L572.9,29.6 L558.2,30.1 L523.8,29.9 L509.7,19.7 L492,29.5 L466,13.6 L423.8,13.7 L387.8,19.7 L350,13.6 L316.3,8 L299.9,14 L285.5,14.6 L247.2,29.8 L204.9,29.4 L162.6,30.1 L144.1,22.2 L115.5,11.5 L81.3,13.3 L35.4,9.9 L16.5,17.8 L0,27.7 Z'/%3E%3C/svg%3E");
+  --shape-torn-rect: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M0,8.9L19.9,5.7L38.1,8.3L46.9,5.8L54.8,4.5L68.6,6.9L87.9,4.3L96.5,4L104.8,6L118.1,5.1L131.2,6.8L142.3,6.8L148.6,2.7L162.2,1.8L178.3,2.6L187.6,5.9L199.7,0.7L216.5,7.4L235.3,8.2L250.8,8.6L257.2,6.9L271.6,6.5L290.2,0.3L298.1,0.7L305.6,0.8L311.7,5.4L331,1.7L338.8,1.8L354.3,2.2L366.7,8.9L378.6,6.1L395.4,3.6L399.4,0L392.7,9.2L398.6,28.9L395.4,47.8L398.1,55.5L398.5,70L397.5,77.1L395,92.1L391.1,104.8L396.3,111.9L400,122.3L396.3,128.4L397.9,135.7L393,154.6L396.1,171.3L391.3,189.3L394,206.5L396.9,220.5L395.5,232.2L394.9,245.1L394,261.2L393.4,276.1L392.4,294.5L396.1,314.3L391.4,327.1L396.8,346.8L396.9,353.9L393.6,372.2L391.4,388.6L398.1,405.6L392.8,414.9L391.8,422.4L394.3,439.6L395.2,455.5L392.2,467.7L392.1,481.6L393.8,491.4L400,496.4L391.4,494.7L382.1,491.9L364.6,497L349.1,492.1L341.4,497.2L322.5,500L314.7,496.4L308.4,493.8L289.8,498.4L280.9,491.5L265.1,498.4L257.4,494.4L251.2,492.7L236.9,493.2L229.1,497L213.1,491.4L199.5,494.7L182.6,493.7L166.3,494.6L158.9,499.6L144.3,498L130.2,497.7L121.1,494.4L106.2,492.7L96.9,491.9L90.1,493.8L78.5,492.9L63.2,492.8L55.8,491.7L42.7,492.6L30.8,492.2L13.7,493.5L7.7,500L6.5,491.3L1.1,483.2L8.6,463.9L0.7,457.1L8.5,447.4L8.6,429.3L1.8,419.4L4.2,413L1.3,399.1L4.3,388.6L0.5,379.4L0.8,372.8L4.2,358L6.6,340.7L6.3,327.5L5.5,316.1L6.9,296.6L6.4,277.1L7.2,262.7L0.6,254.3L5.8,238.1L4.9,226.1L4.4,214.6L0.6,206.9L3.2,199.8L1.8,189L1.1,174.1L0,167.3L7.8,149.6L6.9,143L3.6,132.5L7.2,113.8L8.9,107.7L5.8,98.8L0.3,86.8L6.8,78.4L2.2,61.8L7.3,43.8L4.1,33.4L2.3,23.2L7.8,4.8Z'/%3E%3C/svg%3E");
+  --shape-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 28' preserveAspectRatio='none'%3E%3Cpath d='M4,13.4L11.8,13.5L19.6,13.1L27.4,12.6L35.2,12.3L43,12.1L50.8,11.8L58.6,11.3L66.4,11L74.2,9.4L82,9.3L89.8,9.6L97.6,9.3L105.4,9.4L113.2,8L121,8.1L128.8,8L136.6,7.7L144.4,7.4L152.2,7.5L160,6.6L167.8,6.9L175.6,7.3L183.4,6.1L191.2,6.4L199,6.3L206.8,5.7L214.6,5.8L222.4,6.7L230.2,5.9L238,6L245.8,5.7L253.6,6.3L261.4,5.8L269.2,6.5L277,6.1L284.8,6.2L292.6,5.8L300.4,6.1L308.2,6.2L316,6.4L316,7.8L308.2,7.5L300.4,6.7L292.6,6.8L284.8,7.3L277,8.8L269.2,8.4L261.4,9.4L253.6,9.5L245.8,9.4L238,10.2L230.2,11.4L222.4,12.8L214.6,13.4L206.8,12.8L199,13.5L191.2,15.3L183.4,15.7L175.6,16.2L167.8,16.6L160,16.3L152.2,17.9L144.4,16.9L136.6,17.5L128.8,18.6L121,17.9L113.2,18.4L105.4,19.1L97.6,19.1L89.8,18.9L82,16.9L74.2,17.2L66.4,18.4L58.6,17.3L50.8,17.4L43,15.9L35.2,15.9L27.4,15.4L19.6,16.6L11.8,15.8L4,15.5Z'/%3E%3C/svg%3E");
+  --shape-blob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M95.9,50L97.7,60.9L92.8,70.6L83.6,76.8L79.3,86.7L70.8,93.1L60.9,97.9L50,96.6L38.9,98.5L30.8,89.9L18.9,89.1L16.9,76.4L11.4,68.6L6.7,59.9L1.2,50L2,39.1L6.9,29.3L13.7,21.1L22.6,15.7L29.9,8.3L39.3,3L50,6.5L60.8,2.7L70.6,7.2L79.1,13.5L88.8,19.1L90.1,30.7L91.2,40.6Z'/%3E%3C/svg%3E");
+  --shape-patch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0,7.3L15.2,6.1L32.9,6.8L41.5,7.1L63.3,8.5L80.8,5.7L91.8,6.3L107.8,4.4L116.1,8.6L133.2,9.8L145.5,7.4L166.7,5.7L183.4,2L194.8,4.5L208.8,0.5L224.8,7.8L244.5,0.9L256.8,6.1L270.7,3.2L282.8,0.7L296,4.3L294,0L294.8,18.7L289.2,38.7L294.5,63.8L288.2,87.1L295.1,107.5L299.4,127.5L299.7,142.1L298.7,165.6L292,179.4L296.7,193L300,189.4L287.7,191.3L269.1,199.8L249.6,187.2L230.8,186.6L221.8,197.5L213.3,186.2L198.6,196.1L183.3,188.3L165.3,188.9L157.2,198.4L140.6,189.5L131.3,196L117.7,189.2L100.2,191.2L90,187L68,191.3L49.9,197.8L29.5,197.8L16.7,190.2L2.8,193.5L4.5,200L6.6,181.2L1.7,169.5L8.4,156.6L10,141.2L1.3,122.5L5.1,104.9L5.4,94.7L4.3,71.6L0.7,58.2L4.4,38L8.3,26L9.1,15.6Z'/%3E%3C/svg%3E");
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .17 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .95 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
 }
 
 .dark {
-  /* Storefront uses a fixed warm palette (no dark mode designed yet) — mirror :root so nothing breaks if next-themes is ever toggled. */
-  --background: oklch(96.23% 0.0102 81.8);
-  --foreground: oklch(24.5% 0.0048 67.6);
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(24.5% 0.0048 67.6);
-  --popover: oklch(100% 0 0);
-  --popover-foreground: oklch(24.5% 0.0048 67.6);
-  --primary: oklch(45.16% 0.0579 54.78);
-  --primary-foreground: oklch(97.66% 0.0057 84.57);
-  --secondary: oklch(93.12% 0.0171 76.11);
-  --secondary-foreground: oklch(24.5% 0.0048 67.6);
-  --muted: oklch(93.12% 0.0171 76.11);
-  --muted-foreground: oklch(45.69% 0.0124 67.51);
-  --accent: oklch(66.47% 0.0989 73.74);
-  --accent-foreground: oklch(24.5% 0.0048 67.6);
+  /* Butiken har en fast varm palett och inget mörkt läge – spegla :root. */
+  --background: oklch(94.78% 0.016 82.79);
+  --foreground: oklch(29.53% 0.0121 78.11);
+  --card: oklch(97.98% 0.0086 84.57);
+  --card-foreground: oklch(29.53% 0.0121 78.11);
+  --popover: oklch(97.98% 0.0086 84.57);
+  --popover-foreground: oklch(29.53% 0.0121 78.11);
+  --primary: oklch(29.53% 0.0121 78.11);
+  --primary-foreground: oklch(94.78% 0.016 82.79);
+  --secondary: oklch(86.34% 0.0323 78.14);
+  --secondary-foreground: oklch(29.53% 0.0121 78.11);
+  --muted: oklch(90.73% 0.0241 79.74);
+  --muted-foreground: oklch(45.31% 0.0183 76.91);
+  --accent: oklch(49.99% 0.0792 74.16);
+  --accent-foreground: oklch(94.78% 0.016 82.79);
+  --ochre: oklch(66.64% 0.1008 75.42);
+  --sage: oklch(65.82% 0.0345 111.21);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(85.53% 0.0192 75.3);
-  --input: oklch(85.53% 0.0192 75.3);
-  --ring: oklch(66.47% 0.0989 73.74);
-  --cta: oklch(25.65% 0.004 84.58);
-  --cta-hover: oklch(66.47% 0.0989 73.74);
-  --cta-foreground: oklch(97.66% 0.0057 84.57);
-  --cta-hover-foreground: oklch(100% 0 0);
-  --footer: oklch(24.5% 0.0048 67.6);
-  --footer-foreground: oklch(97.66% 0.0057 84.57);
+  --border: oklch(83.81% 0.0349 80.28);
+  --input: oklch(83.81% 0.0349 80.28);
+  --ring: oklch(49.99% 0.0792 74.16);
+  --cta: oklch(39.05% 0.0292 112.91);
+  --cta-hover: oklch(29.53% 0.0121 78.11);
+  --cta-foreground: oklch(94.78% 0.016 82.79);
+  --cta-hover-foreground: oklch(94.78% 0.016 82.79);
+  --footer: oklch(39.05% 0.0292 112.91);
+  --footer-foreground: oklch(94.78% 0.016 82.79);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -153,5 +181,233 @@
   h5,
   h6 {
     @apply font-heading;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Konstnärligt formspråk: papper, rivna kanter, penseldrag, rörelse.   */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Akvarellpapper: mjuka färgfläckar (::before) och fint korn (::after)
+   bakom innehållet. Elementet blir en egen stapelkontext. */
+  .paper {
+    position: relative;
+    isolation: isolate;
+  }
+  .paper::before,
+  .paper::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+  }
+  .paper::before {
+    background-image:
+      radial-gradient(
+        ellipse 55% 40% at 12% 18%,
+        color-mix(in oklch, var(--secondary) 55%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 45% 35% at 88% 82%,
+        color-mix(in oklch, var(--secondary) 50%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 30% 25% at 70% 10%,
+        color-mix(in oklch, var(--card) 70%, transparent),
+        transparent 70%
+      );
+  }
+  .paper::after {
+    background-image: var(--texture-paper);
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+
+  /* Grov canvasväv för mörka ytor (footern). */
+  .canvas {
+    position: relative;
+    isolation: isolate;
+  }
+  .canvas::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--texture-canvas);
+    opacity: 0.18;
+    content: "";
+  }
+
+  /* Rivna papperskanter. --tear styr hur djup rivningen är. */
+  .torn-bottom {
+    --tear: 30px;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tear) + 1px)
+        no-repeat,
+      var(--shape-torn-bottom) bottom / 100% var(--tear) no-repeat;
+  }
+  .torn-top {
+    --tear: 30px;
+    mask:
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tear) + 1px)
+        no-repeat,
+      var(--shape-torn-top) top / 100% var(--tear) no-repeat;
+  }
+  .torn-y {
+    --tear: 30px;
+    mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--tear) + 2px)
+        no-repeat,
+      var(--shape-torn-top) top / 100% var(--tear) no-repeat,
+      var(--shape-torn-bottom) bottom / 100% var(--tear) no-repeat;
+  }
+  /* Riven kant runt om, t.ex. ett fotografi som rivits ur ett skissblock. */
+  .torn-all {
+    mask: var(--shape-torn-rect) center / 100% 100% no-repeat;
+  }
+
+  /* Handmålat penseldrag, t.ex. under en rubrik. Färg = bakgrundsfärgen. */
+  .brush-line {
+    display: block;
+    width: 7.5rem;
+    height: 0.6rem;
+    background-color: var(--ochre);
+    mask: var(--shape-brush) center / 100% 100% no-repeat;
+  }
+
+  /* Färgfält och fläckar med ojämn, målad kontur. */
+  .paint-patch {
+    mask: var(--shape-patch) center / 100% 100% no-repeat;
+  }
+  .paint-blob {
+    mask: var(--shape-blob) center / 100% 100% no-repeat;
+  }
+
+  /* Länk med ockra understrykning som målas fram vid hover. */
+  .ink-link {
+    background: linear-gradient(var(--ochre), var(--ochre)) left bottom / 0 1px
+      no-repeat;
+    transition:
+      background-size 0.5s ease,
+      color 0.3s ease;
+  }
+  .ink-link:hover,
+  .ink-link:focus-visible,
+  .ink-link[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Fysisk tavelram: smal förgylld list, passepartout-skugga och en mjuk
+   skugga mot väggen. Barnet är själva bilden. */
+  .art-frame {
+    padding: 0.45rem;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--ochre) 70%, var(--card)),
+      var(--ochre) 45%,
+      color-mix(in oklch, var(--ochre) 65%, var(--foreground))
+    );
+    box-shadow:
+      0 28px 45px -22px color-mix(in oklch, var(--foreground) 60%, transparent),
+      0 8px 16px -8px color-mix(in oklch, var(--foreground) 40%, transparent);
+  }
+  .art-frame > * {
+    box-shadow: inset 0 0 0 1px
+      color-mix(in oklch, var(--foreground) 35%, transparent);
+  }
+
+  /* Bit målartejp med ojämna ändar. */
+  .tape {
+    background: color-mix(in oklch, var(--secondary) 75%, transparent);
+    clip-path: polygon(
+      3% 8%,
+      0 30%,
+      4% 52%,
+      1% 78%,
+      5% 100%,
+      96% 94%,
+      100% 70%,
+      97% 46%,
+      100% 22%,
+      95% 0
+    );
+  }
+
+  /* Rörelse – bara när besökaren inte bett om mindre rörelse, och bara i
+   webbläsare som stöder scroll-drivna animationer. Annars syns allt direkt. */
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes parallax-down {
+    to {
+      translate: 0 6rem;
+    }
+  }
+  @keyframes brush-drift {
+    from {
+      rotate: -1.5deg;
+      translate: 0 0;
+    }
+    to {
+      rotate: 1.5deg;
+      translate: 0.4rem -0.3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 70%;
+      }
+      .parallax {
+        animation: parallax-down linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+    .brush-drift {
+      animation: brush-drift 9s ease-in-out infinite alternate;
+    }
+    .lift {
+      transition:
+        translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+        rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.6s ease;
+    }
+    .lift:hover,
+    .group:hover .lift,
+    .group:focus-visible .lift {
+      translate: 0 -0.4rem;
+    }
+  }
+
+  /* Målningen i heron tonas bara ut mot textsidan: uppåt på mobil, åt vänster
+   på dator. Masken styr bara genomskinlighet, inte färg. */
+  .hero-fade {
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  @media (width >= 64rem) {
+    .hero-fade {
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        rgb(0 0 0 / 0.55) 9%,
+        #000 28%
+      );
+    }
   }
 }

@@ -13,6 +13,28 @@ const fallbackContact = {
   instagramUrl: "https://www.instagram.com/jonnyeriksson.art/",
 };
 
+// Målad ikon på en liten benvit pappersfläck, så att de bruna ikonerna syns
+// tydligt mot den mörka olivgröna footern.
+function PaintedIcon({ src }: { src: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="paint-blob flex size-10 shrink-0 items-center justify-center bg-background"
+    >
+      <Image
+        src={src}
+        alt=""
+        width={56}
+        height={54}
+        className="size-7 object-contain"
+      />
+    </span>
+  );
+}
+
+const itemClass =
+  "flex min-h-11 items-center gap-3 text-footer-foreground hover:underline hover:decoration-ochre hover:underline-offset-4";
+
 export async function Footer({ lng }: { lng: Language }) {
   const [{ data }, t] = await Promise.all([
     sanityFetch({ query: SITE_SETTINGS_QUERY }),
@@ -25,121 +47,95 @@ export async function Footer({ lng }: { lng: Language }) {
   const email = contact?.email || fallbackContact.email;
   const location = contact?.location || fallbackContact.location;
   const instagramUrl = contact?.instagramUrl || fallbackContact.instagramUrl;
-  /* Det här return statement är för att rendera en footer-sektion på hemsidan som innehåller kontaktinformation och länkar till sociala medier.
-Sektionen innehåller en logotyp, en beskrivning, telefonnummer, e-postadress, plats och länkar till Instagram, Facebook och konst.se. 
-Om det inte finns någon kontaktinformation i inställningarna, används standardvärden. 
-Footer-sektionen är responsiv och anpassar sig efter skärmstorleken. */
+  /* Footer i mörk oliv med canvasstruktur och riven överkant som lägger sig
+över sektionen ovanför. Logotyp till vänster, kontaktuppgifter och sociala
+länkar med de målade ikonerna, copyright under. Uppgifterna kommer från
+Sanity, med standardvärden om de saknas. */
   return (
-    <footer id="kontakt" className="bg-footer text-footer-foreground">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+    <footer
+      id="kontakt"
+      className="canvas torn-top relative z-10 -mt-7 bg-footer text-footer-foreground [--tear:28px]"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 pt-16 pb-10 sm:px-8 lg:flex-row lg:items-center lg:gap-12 lg:px-12">
+        <div className="shrink-0 lg:border-r lg:border-ochre lg:pr-12">
           <Link
             href={`/${lng}`}
-            className="flex flex-col items-start leading-none text-primary-foreground"
+            className="flex w-fit flex-col items-start leading-none text-footer-foreground"
           >
-            <span className="font-script text-xl sm:text-5xl">
+            <span className="font-script text-4xl sm:text-5xl">
               Jonny Eriksson
             </span>
-            <span className="mt-1 self-center text-xs tracking-[0.35em] text-primary-foreground uppercase">
+            <span className="mt-1 self-center text-[0.7rem] tracking-[0.4em] uppercase">
               Konst
             </span>
           </Link>
           {footerText ? (
-            <p className="mt-2 max-w-sm text-sm text-footer-foreground/70">
+            <p className="mt-3 max-w-xs text-sm text-footer-foreground/85">
               {footerText}
             </p>
           ) : null}
         </div>
-        <div className="flex flex-col gap-2 text-sm text-footer-foreground/80">
-          {contact?.phone ? (
-            <a
-              href={`tel:${contact.phone}`}
-              className="flex items-center gap-2 hover:text-accent"
-            >
-              <Image
-                src="/icon/icon-phone.png"
-                alt=""
-                width={16}
-                height={16}
-                unoptimized
-                className="size-4"
-              />
-              {contact.phone}
+
+        <ul className="grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2 lg:flex lg:flex-1 lg:flex-wrap lg:justify-between">
+          <li>
+            <a href={`mailto:${email}`} className={itemClass}>
+              <PaintedIcon src="/icon/icon-email.png" />
+              {email}
             </a>
+          </li>
+          {contact?.phone ? (
+            <li>
+              <a href={`tel:${contact.phone}`} className={itemClass}>
+                <PaintedIcon src="/icon/icon-phone.png" />
+                {contact.phone}
+              </a>
+            </li>
           ) : null}
-          <a
-            href={`mailto:${email}`}
-            className="flex items-center gap-2 hover:text-accent"
-          >
-            <Image
-              src="/icon/icon-email.png"
-              alt=""
-              width={16}
-              height={16}
-              unoptimized
-              className="size-8"
-            />
-            {email}
-          </a>
-          <span className="flex items-center gap-2">
-            <Image
-              src="/icon/icon-map-nail.png"
-              alt=""
-              width={16}
-              height={16}
-              unoptimized
-              className="size-8"
-            />
+          <li className="flex min-h-11 items-center gap-3">
+            <PaintedIcon src="/icon/icon-map-nail.png" />
             {location}
-          </span>
-          <Link
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-accent"
-          >
-            <Image
-              src="/icon/icon-insta.png"
-              alt=""
-              width={16}
-              height={16}
-              unoptimized
-              className="size-8"
-            />
-            Instagram
-          </Link>
-          {contact?.facebookUrl ? (
+          </li>
+          <li>
             <Link
-              href={contact.facebookUrl}
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-accent"
+              className={itemClass}
             >
-              <Image
-                src="/icon/icon-facebook.png"
-                alt=""
-                width={16}
-                height={16}
-                unoptimized
-                className="size-8"
-              />
-              Facebook
+              <PaintedIcon src="/icon/icon-insta.png" />
+              Instagram
             </Link>
+          </li>
+          {contact?.facebookUrl ? (
+            <li>
+              <Link
+                href={contact.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={itemClass}
+              >
+                <PaintedIcon src="/icon/icon-facebook.png" />
+                Facebook
+              </Link>
+            </li>
           ) : null}
           {contact?.konstSeUrl ? (
-            <Link
-              href={contact.konstSeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-accent"
-            >
-              konst.se
-            </Link>
+            <li>
+              <Link
+                href={contact.konstSeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={itemClass}
+              >
+                <PaintedIcon src="/icon/icon-web.png" />
+                konst.se
+              </Link>
+            </li>
           ) : null}
-        </div>
+        </ul>
       </div>
-      <div className="border-t border-footer-foreground/10 px-6 py-4 text-center text-xs text-footer-foreground/50">
-        © {new Date().getFullYear()} Jonny Eriksson - {t("footer.credit")}
+      <div className="border-t border-footer-foreground/15 px-5 py-5 text-center text-xs text-footer-foreground/80">
+        © {new Date().getFullYear()} Jonny Eriksson · {t("footer.credit")}
       </div>
     </footer>
   );

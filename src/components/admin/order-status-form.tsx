@@ -68,12 +68,7 @@ export function OrderStatusForm({
           <option value="SHIPPED">Skickad</option>
           <option value="CANCELLED">Avbruten</option>
         </select>
-        <Button
-          type="submit"
-          disabled={submitting}
-          variant="outline"
-          size="sm"
-        >
+        <Button type="submit" disabled={submitting} variant="outline" size="sm">
           {submitting ? "Sparar…" : "Uppdatera"}
         </Button>
       </div>

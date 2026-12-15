@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { Language } from "@/i18n/settings";
-import { formatPrice } from "@/lib/format";
+import { displayPrice } from "@/lib/format";
 import { isOptimizableImageUrl } from "@/lib/images";
 import { localized } from "@/lib/localized";
 import type { getActiveProducts } from "@/lib/products";
@@ -19,8 +19,7 @@ export function ProductCard({
   product: Product;
 }) {
   const image = product.images[0];
-  const prices = product.variants.map((variant) => variant.priceOre);
-  const fromPrice = prices.length ? Math.min(...prices) : null;
+  const price = displayPrice(product.variants, t);
   const name = localized(lng, product.name, product.nameEn);
   /* Det här return statement är för att rendera en produktkort som användaren
 kan klicka på för att gå till produktens detaljsida. Kortet innehåller en bild av produkten, produktnamnet,
@@ -55,13 +54,7 @@ kategorierna och priset (om det finns). Om produkten har flera varianter visas "
               .join(", ")}
           </p>
         ) : null}
-        {fromPrice !== null ? (
-          <p className="mt-1 text-sm text-primary">
-            {product.variants.length > 1
-              ? t("fromPrice", { price: formatPrice(fromPrice) })
-              : formatPrice(fromPrice)}
-          </p>
-        ) : null}
+        {price ? <p className="mt-1 text-sm text-primary">{price}</p> : null}
       </div>
     </Link>
   );

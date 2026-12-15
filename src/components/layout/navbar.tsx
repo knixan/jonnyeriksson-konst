@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { SearchForm } from "@/components/shop/search-form";
 import { useTranslation } from "@/i18n/client";
 import type { Language } from "@/i18n/settings";
+import { cn } from "@/lib/utils";
 
 export function Navbar({ lng }: { lng: Language }) {
   const { t } = useTranslation("common");
@@ -52,57 +53,57 @@ export function Navbar({ lng }: { lng: Language }) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [searchOpen]);
-  /* Det här return statement är för att rendera en navigeringsmeny (navbar) som visas högst upp på sidan.
-Navbar innehåller en logotyp som länkar till startsidan, en lista med navigeringslänkar, en sökknapp som öppnar ett sökformulär och en kundvagnsknapp.
-Om användaren är på startsidan, är navbaren transparent och ligger ovanpå innehållet.
-Om användaren är på någon annan sida, är navbaren klistrad högst upp med en bakgrundsfärg och en suddig effekt.
-På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsmeny med samma länkar och sökformulär. */
+  /* Navigeringen ligger alltid på papper (benvit bakgrund), så länkar, sök,
+språkval och kundvagn aldrig hamnar ovanpå en målning. På startsidan smälter
+den ihop med hero-sektionen under (ingen kantlinje); på övriga sidor är den
+klistrad överst med en tunn kant. Språkväljaren syns i toppraden från
+surfplattebredd och överst i mobilmenyn. Ikonerna är de målade ikonerna i
+public/icon/. */
   return (
     <header
-      className={
+      className={cn(
+        "z-40 bg-background",
         isHome
-          ? "absolute inset-x-0 top-0 z-50 bg-transparent"
-          : "sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur"
-      }
+          ? "relative"
+          : "sticky top-0 border-b border-border bg-background/95 backdrop-blur",
+      )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-12 lg:py-4">
         <Link
           href={`/${lng}`}
-          className="flex flex-col items-start leading-none text-foreground"
+          className="flex shrink-0 flex-col items-start leading-none text-foreground lg:border-r lg:border-ochre lg:pr-7"
         >
-          <span className="font-script text-4xl sm:text-5xl">
+          <span className="font-script text-[1.55rem] min-[380px]:text-[2.1rem] sm:text-4xl xl:text-[2.6rem]">
             Jonny Eriksson
           </span>
-          <span className="mt-1 self-center text-xs tracking-[0.35em] text-foreground uppercase">
+          <span className="mt-1 self-center text-[0.7rem] tracking-[0.4em] text-foreground uppercase">
             Konst
           </span>
         </Link>
 
-        <nav className="text-md hidden items-center gap-6 text-primary md:flex">
+        <nav className="hidden flex-1 items-center gap-5 pl-8 font-heading text-lg whitespace-nowrap text-foreground lg:flex xl:gap-8">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="hover:text-accent"
-            >
+            <Link key={link.href} href={link.href} className="ink-link py-1">
               {link.label}
             </Link>
           ))}
-          <div ref={searchRef} className="relative">
+        </nav>
+
+        <div className="flex items-center gap-1 sm:gap-2">
+          <div ref={searchRef} className="relative hidden lg:block">
             <button
               type="button"
               aria-label={searchOpen ? t("aria.closeSearch") : t("aria.search")}
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((value) => !value)}
-              className="block text-muted-foreground hover:text-accent"
+              className="group flex size-11 items-center justify-center"
             >
               <Image
                 src="/icon/icon-search.png"
                 alt=""
-                width={40}
-                height={40}
-                unoptimized
-                className="size-8"
+                width={72}
+                height={69}
+                className="size-9 object-contain transition-transform duration-300 group-hover:-rotate-12"
               />
             </button>
             {searchOpen ? (
@@ -114,18 +115,17 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
               />
             ) : null}
           </div>
-          <LanguageSwitcher lng={lng} />
-          <CartButton lng={lng} />
-        </nav>
-
-        <div className="flex items-center gap-4 md:hidden">
+          <LanguageSwitcher
+            lng={lng}
+            className="hidden border-ochre sm:flex lg:border-x lg:px-2"
+          />
           <CartButton lng={lng} />
           <button
             type="button"
             aria-label={open ? t("aria.closeMenu") : t("aria.menu")}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="flex flex-col justify-center gap-1.5 p-1 text-foreground"
+            className="flex size-11 flex-col items-center justify-center gap-1.5 text-foreground lg:hidden"
           >
             <span
               className={`h-px w-6 bg-current transition-transform ${
@@ -147,20 +147,20 @@ På mindre skärmar visas en hamburgermeny som öppnar en vertikal navigeringsme
       </div>
 
       {open ? (
-        <nav className="flex flex-col gap-4 border-t border-border bg-background px-6 py-4 text-primary md:hidden">
+        <nav className="flex flex-col gap-4 border-t border-border bg-background px-4 py-4 text-foreground sm:px-6 lg:hidden">
+          <LanguageSwitcher lng={lng} className="-ml-2 sm:hidden" />
           <SearchForm lng={lng} />
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-2 hover:text-accent"
+                className="flex min-h-11 items-center font-heading text-xl hover:text-accent"
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <LanguageSwitcher lng={lng} className="pt-2" />
         </nav>
       ) : null}
     </header>

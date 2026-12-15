@@ -15,6 +15,13 @@
   },
   "about": {
     "heading": "About the artist",
-    "body": "My art ranges from playful, colorful motifs made for the very youngest to more vivid pieces with a modern feel. I draw inspiration from places, objects and moments that stir emotion or leave a lasting impression on me."
-  }
+    "body": "My art ranges from playful, colorful motifs made for the very youngest to more vivid pieces with a modern feel. I draw inspiration from places, objects and moments that stir emotion or leave a lasting impression on me.",
+    "contact": "Get in touch"
+  },
+  "type": {
+    "ORIGINAL": "Original",
+    "PRINT": "Print"
+  },
+  "viewArtwork": "View {{name}}",
+  "moreArtwork": "More artwork"
 }

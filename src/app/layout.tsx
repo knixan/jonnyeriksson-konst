@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Libre_Baskerville,
-  WindSong,
-} from "next/font/google";
+import { Cormorant_Garamond, Lora, WindSong } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 import { SanityLive } from "@/sanity/lib/live";
@@ -14,12 +10,14 @@ const heading = Cormorant_Garamond({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const body = Libre_Baskerville({
+// Lora: lättläst serif för brödtext (variabel vikt, så ingen weight behövs).
+const body = Lora({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  style: ["normal", "italic"],
 });
 
 const script = WindSong({

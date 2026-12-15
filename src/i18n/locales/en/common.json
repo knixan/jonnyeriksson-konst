@@ -10,7 +10,8 @@
     "search": "Search",
     "closeSearch": "Close search",
     "menu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "language": "Choose language"
   },
   "footer": {
     "credit": "Code and design by Josefine Eriksson"

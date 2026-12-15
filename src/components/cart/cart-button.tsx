@@ -10,25 +10,24 @@ import type { Language } from "@/i18n/settings";
 export function CartButton({ lng }: { lng: Language }) {
   const { t } = useTranslation("common");
   const { itemCount } = useCart();
-  /* Det här return statement är för att rendera en knapp som användaren kan klicka på för att gå till kundvagnen.
-Om det finns artiklar i kundvagnen, visas en röd cirkel med antalet artiklar ovanpå kundvagnsikonen.
-När användaren klickar på knappen, navigeras de till sidan /kundvagn. */
+  /* Knapp till kundvagnen med den målade väskikonen. Finns det varor visas
+antalet i en liten oliv bricka i ikonens hörn, utan att täcka själva ikonen.
+Tryckytan är minst 44×44 px. */
   return (
     <Link
       href={`/${lng}/kundvagn`}
       aria-label={t("aria.cart")}
-      className="relative text-muted-foreground hover:text-accent"
+      className="group relative flex size-11 items-center justify-center"
     >
       <Image
         src="/icon/icon-bag.png"
         alt=""
-        width={40}
-        height={40}
-        unoptimized
-        className="size-8"
+        width={72}
+        height={69}
+        className="size-9 object-contain transition-transform duration-300 group-hover:-rotate-6"
       />
       {itemCount > 0 ? (
-        <span className="absolute -top-2 -right-2 flex size-4 items-center justify-center rounded-full bg-cta text-[10px] text-cta-foreground">
+        <span className="absolute top-0 -right-1 flex min-w-5 items-center justify-center rounded-full bg-cta px-1 text-[11px] leading-5 font-semibold text-cta-foreground ring-2 ring-background">
           {itemCount}
         </span>
       ) : null}

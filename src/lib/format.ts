@@ -12,3 +12,15 @@ export function formatPrice(ore: number) {
 export function variantLabel(size: string, framed: boolean) {
   return framed ? `${size}, inramad` : size;
 }
+
+// Pris att visa för en produkt i listor och på startsidan: lägsta
+// variantpriset, med "Från …" (shop.fromPrice) när det finns flera varianter.
+// null om produkten saknar varianter.
+export function displayPrice(
+  variants: { priceOre: number }[],
+  t: (key: string, options?: Record<string, unknown>) => string,
+) {
+  if (!variants.length) return null;
+  const lowest = formatPrice(Math.min(...variants.map((v) => v.priceOre)));
+  return variants.length > 1 ? t("fromPrice", { price: lowest }) : lowest;
+}

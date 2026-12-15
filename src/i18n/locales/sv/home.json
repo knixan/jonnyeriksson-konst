@@ -15,6 +15,13 @@
   },
   "about": {
     "heading": "Om konstnären",
-    "body": "Min konst sträcker sig från lekfulla, färgstarka motiv skapade för de allra minsta till mer livfulla verk med en modern känsla. Jag hämtar inspiration från platser, föremål och ögonblick som väcker känslor eller lämnar ett bestående intryck hos mig."
-  }
+    "body": "Min konst sträcker sig från lekfulla, färgstarka motiv skapade för de allra minsta till mer livfulla verk med en modern känsla. Jag hämtar inspiration från platser, föremål och ögonblick som väcker känslor eller lämnar ett bestående intryck hos mig.",
+    "contact": "Kontakta mig"
+  },
+  "type": {
+    "ORIGINAL": "Original",
+    "PRINT": "Print"
+  },
+  "viewArtwork": "Visa {{name}}",
+  "moreArtwork": "Fler konstverk"
 }
